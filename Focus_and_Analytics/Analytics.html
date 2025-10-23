@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Session Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container" id="CC">
+        <header>
+            <h1>Focus Session Analytics</h1>
+            <a href="focus.html" class="nav-button">Back to Timer</a>
+        </header>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2>Focus Sessions This Week</h2>
+                <div class="stat-value" id="weeklySessions">0</div>
+            </div>
+            <div class="stat-card">
+                <h2>Total Focus Time This Week</h2>
+                <div class="stat-value" id="weeklyFocusTime">0 min</div>
+            </div>
+            <div class="stat-card">
+                <h2>Tasks Completed This Week</h2>
+                <div class="stat-value" id="weeklyTasks">0</div>
+            </div>
+        </div>
+        
+        <div class="charts-container">
+            <div class="chart-card">
+                <h2>Focus Sessions Per Day (This Week)</h2>
+                <div class="chart-container">
+                    <canvas id="sessionsChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <h2>Tasks Completed Per Day (This Week)</h2>
+                <div class="chart-container">
+                    <canvas id="tasksChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demo data for each day of the week
+        const weekData = {
+            "Sunday": { sessions: 2, focusTime: 50, tasks: 3 },
+            "Monday": { sessions: 4, focusTime: 100, tasks: 5 },
+            "Tuesday": { sessions: 3, focusTime: 75, tasks: 4 },
+            "Wednesday": { sessions: 5, focusTime: 125, tasks: 6 },
+            "Thursday": { sessions: 2, focusTime: 50, tasks: 3 },
+            "Friday": { sessions: 4, focusTime: 100, tasks: 5 },
+            "Saturday": { sessions: 1, focusTime: 25, tasks: 2 }
+        };
+
+        // Calculate total numbers for the week
+        let totalSessions = 0;
+        let totalFocusTime = 0;
+        let totalTasks = 0;
+
+        for (let day in weekData) {
+            totalSessions += weekData[day].sessions;
+            totalFocusTime += weekData[day].focusTime;
+            totalTasks += weekData[day].tasks;
+        }
+
+        // Update the numbers on the page
+        document.getElementById('weeklySessions').textContent = totalSessions;
+        document.getElementById('weeklyFocusTime').textContent = totalFocusTime + ' min';
+        document.getElementById('weeklyTasks').textContent = totalTasks;
+
+        // Prepare data for charts
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const sessionsData = [2, 4, 3, 5, 2, 4, 1];
+        const tasksData = [3, 5, 4, 6, 3, 5, 2];
+
+        // Create Sessions Chart (Line Chart)
+        const sessionsChart = new Chart(
+            document.getElementById('sessionsChart'),
+            {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Focus Sessions',
+                        data: sessionsData,
+                        borderColor: '#00838f',
+                        backgroundColor: 'rgba(0, 131, 143, 0.1)',
+                        tension: 0.3,
+                        pointBackgroundColor: '#00838f',
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            }
+        );
+
+        // Create Tasks Chart (Bar Chart)
+        const tasksChart = new Chart(
+            document.getElementById('tasksChart'),
+            {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Tasks Completed',
+                        data: tasksData,
+                        backgroundColor: '#4dd0e1',
+                        borderColor: '#00838f',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            }
+        );
+    </script>
+</body>
+</html>
