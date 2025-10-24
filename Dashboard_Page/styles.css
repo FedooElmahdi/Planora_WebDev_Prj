@@ -1,0 +1,276 @@
+/* -------- Body -------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f2f0ef;
+  color: #4b3f38;
+  font-family: 'Lucida Sans', Geneva, Verdana, sans-serif;
+  font-size: 16px;
+}
+
+/* -------- Topbar -------- */
+.calendar_topbar {
+  position: sticky; top: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px;
+  background: #ddd5d0;
+  border-bottom: 1px solid #4b3f38;
+  z-index: 10;
+}
+.brand_and_nav { display: flex; align-items: center; gap: 14px; }
+.calendar_brand { font-weight: 800; font-size: 18px; }
+.calendar_nav_left, .calendar_nav_right { display: flex; align-items: center; gap: 8px; }
+
+button {
+  border: 1px solid #AF9FA5;
+  background: #fff;
+  color: #565254;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.icon-btn { background: transparent; border: 0; padding: 6px; }
+
+#today:hover, #month:hover, #week:hover {
+  background-color: #E7DFE8;
+}
+
+.calendar_header {
+  text-align: center;
+  font-weight: 800;
+  margin: 20px 0 16px;
+  font-size: 1.8rem;
+}
+.calendar_nav_right .icon-btn:hover {
+  background: #E7DFE8;
+  border-radius: 8px;
+}
+
+.cal { max-width: 960px; margin: 0 auto 48px; padding: 0 12px; margin-top: 80px; }
+
+/* -------- Calendar -------- */
+.calendar-body { display: grid; gap: 8px; }
+
+.calendar-weekdays, .calendar-dates {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+  text-align: center;
+}
+
+.calendar-weekdays li {
+  font-weight: 600;
+  color: #4b3f38;
+}
+
+.calendar-dates li {
+  background: #fff;
+  border: 1px solid #E5E1E6;
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 84px;
+  display: flex; flex-direction: column; gap: 6px;
+  align-items: stretch;
+}
+.calendar-dates li:hover { background: #E7DFE8; }
+.calendar-dates li.is-outside { color: #aaa; background: #f2f0ef; }
+.calendar-dates li.is-today { border: 2px solid #4b3f38; }
+.calendar-dates li.is-selected { background: #ddd5d0; border-color: #4b3f38; }
+
+.event-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 6px; border-radius: 8px;
+  border: 1px solid #E5E1E6; background: #fff; cursor: pointer;
+  text-align: left; font-size: 12px;
+}
+.event-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.date-label { font-weight: 700; margin-bottom: 6px; text-align: left; }
+
+.hidden { display: none !important; }
+
+.week-body { display: grid; gap: 8px; }
+.week-head {
+  display: grid; grid-template-columns: 60px repeat(7, 1fr); gap: 6px;
+}
+.week-head .week-day {
+  background: #ddd5d0; border: 1px solid #E5E1E6; border-radius: 10px;
+  padding: 8px; text-align: center; font-weight: 600;
+}
+.week-grid {
+  display: grid; grid-template-columns: 60px repeat(7, 1fr); gap: 6px;
+  min-height: 720px;
+}
+.time-col {
+  background: #fff; border: 1px solid #E5E1E6; border-radius: 10px;
+  position: relative;
+}
+.time-col .time-cell {
+  height: 48px; border-bottom: 1px dashed #eee; padding: 2px 6px; font-size: 12px;
+}
+.day-col {
+  background: #fff; border: 1px solid #E5E1E6; border-radius: 10px;
+  position: relative; overflow: hidden;
+  background-image: linear-gradient(to bottom, transparent 47px, #eee 48px);
+  background-size: 100% 48px;
+  cursor: pointer;
+}
+.day-col.is-today { box-shadow: inset 0 0 0 2px #4b3f38; }
+
+.event-block {
+  position: absolute; left: 6px; right: 6px;
+  border-radius: 10px; padding: 6px 8px;
+  background: #ddd5d0; color: #4b3f38;
+  border: 1px solid #CFCACA; cursor: pointer; font-size: 12px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.event-block .time { font-size: 11px; opacity: 0.85; }
+
+/* -------- Dialog -------- */
+#dlg { border: 0; border-radius: 12px; box-shadow: 0 10px 40px #4b3f38; }
+.calendar_dlg { padding: 16px; display: grid; gap: 12px; width: min(520px, 92vw); }
+.dlg_form { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.calendar_dlg input, .calendar_dlg select {
+  width: 100%; padding: 8px 10px; border: 1px solid #D0CFCF; border-radius: 8px;
+}
+.etime { display: flex; gap: 8px; }
+.colors { display: flex; gap: 8px; flex-wrap: wrap; }
+.colors .swatch {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #D0CFCF; cursor: pointer;
+}
+.colors .swatch.is-active { box-shadow: 0 0 0 2px #565254; }
+
+.actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.btn.primary, .btn.ghost { background: #ddd5d0; color: #4b3f38; border-color: #ddd5d0; }
+
+.fab {
+  position: fixed; right: 16px; bottom: 16px;
+  border-radius: 999px; padding: 10px 14px;
+  box-shadow: 0 6px 20px #4b3f38;
+}
+
+
+/* -------- Dashboard -------- */
+.welcome-card {
+  background: #fff;
+  border: 1px solid #E5E1E6;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.welcome-card h2 { margin: 0 0 6px; font-weight: 800; color: #4b3f38; }
+.welcome-card p  { margin: 0; color: #565254; }
+
+.dashboard-grid {
+  display: flex;
+  flex-wrap: nowrap;          
+  gap: 16px;
+  padding: 8px 0;
+  overflow-x: auto;          
+  scrollbar-width: thin;
+}
+.dashboard-grid::-webkit-scrollbar { height: 8px; }
+.dashboard-grid::-webkit-scrollbar-thumb { background: #CFD2CD; border-radius: 8px; }
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #E5E1E6;
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: transform .15s ease, background-color .15s ease;
+  min-width: 220px;          
+  flex-shrink: 0;
+}
+.widget:hover { background: #E7DFE8; transform: translateY(-2px); }
+.widget .material-symbols-rounded { font-size: 28px; color: #847577; }
+.widget h4 { margin: 4px 0 0; font-weight: 700; color: #4b3f38; }
+.widget p { margin: 0; font-size: 14px; color: #565254; }
+
+
+.brand-btn {
+  font-weight: 800;
+  font-size: 18px;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.brand-btn:hover { background: #E7DFE8; }
+
+/* ---- Global Navbar ---- */
+.site-nav[hidden] { display: none; }
+.site-nav {
+  position: fixed; inset: 0; z-index: 1000;
+}
+
+.nav-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.25);
+  opacity: 0; transition: opacity .18s ease;
+}
+
+.site-nav.open .nav-backdrop { opacity: 1; }
+
+.nav-drawer {
+  position: absolute; top: 0; left: 0; height: 100%; width: min(320px, 92vw);
+  background: #fff; border-right: 1px solid #E5E1E6;
+  box-shadow: 0 10px 40px rgba(0,0,0,.2);
+  display: grid; grid-template-rows: auto 1fr;
+  transform: translateX(-16px); opacity: 0;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.site-nav.open .nav-drawer { transform: translateX(0); opacity: 1; }
+
+.nav-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px; border-bottom: 1px solid #E5E1E6;
+  background: #ddd5d0;
+}
+.nav-head h3 { margin: 0; color: #4b3f38; font-weight: 800; }
+
+.nav-list {
+  list-style: none; margin: 0; padding: 8px;
+  display: grid; gap: 4px; align-content: start;
+}
+
+.nav-list .sep {
+  height: 1px; background: #E5E1E6; margin: 6px 4px;
+}
+
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px; text-decoration: none;
+  color: #4b3f38; border: 1px solid transparent;
+}
+.nav-link .material-symbols-rounded { color: #847577; }
+.nav-link:hover {
+  background: #E7DFE8;
+  border-color: #E5E1E6;
+}
+
+.nav-link.is-active {
+  background: #ddd5d0; border-color: #ddd5d0; font-weight: 700;
+}
+
+/* -------- Responsive Design -------- */
+@media (max-width: 640px) {
+  .calendar_header { font-size: 1.5rem; margin: 16px 0 12px; }
+  .dlg_form { grid-template-columns: 1fr; }
+  .week-head { grid-template-columns: 44px repeat(7, 1fr); }
+  .week-grid { grid-template-columns: 44px repeat(7, 1fr); }
+  .time-col .time-cell { height: 44px; }
+}
+
+@media (max-width: 640px) {
+  .calendar_header { font-size: 1.5rem; margin: 16px 0 12px; }
+}
+@media (min-width: 1024px) {
+  .nav-drawer { width: 360px; }
+}
+
