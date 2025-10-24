@@ -5,12 +5,11 @@
 // ============================================
 
 // 🌙 Toggle Dark Mode
-const toggleBtn = document.getElementById('toggleDark');
+const toggleBtn = document.getElementById('darkmode-toggle');
 
 toggleBtn.addEventListener('click', () => {
   document.body.classList.toggle('dark-mode');
 });
-
 // 🧠 Basic Form Validation
 const loginForm = document.getElementById('loginForm');
 

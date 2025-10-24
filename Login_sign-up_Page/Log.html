@@ -22,15 +22,21 @@
     <a class="navbar-brand fw-bold" href="#" id="logo-text">Planora</a>
     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
       <li class="nav-item">
-        <a class="nav-link active" href="#">Home</a>
+        <a class="nav-link active" href="Homepage.html">Home</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="#">Guest Login</a>
+        <a class="nav-link" href="guest-page.html">Guest Login</a>
       </li>
       <li class="nav-item">
-  <button class="btn-darkmode" id="toggleDark">
-    <img src="moon.png" alt="Dark Mode" class="darkmode-icon">
-  </button>
+        <a class="nav-link" href="sign.html">Sign Up</a>
+      </li>
+      <li class="nav-item">
+<!-- Example: Place this inside your navbar -->
+<button class="btn-darkmode" id="darkmode-toggle" aria-label="Toggle dark mode">
+  <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M21 12.79A9 9 0 0111.21 3a7 7 0 100 14 9 9 0 009.79-4.21z"/>
+  </svg>
+</button>
     </li>
     </ul>
   </div>
@@ -68,30 +74,9 @@
     <!-- Optional sign-up text -->
     <p class="mt-3 small">
       Don’t have an account? 
-      <a href="#" class="text-decoration-none link-signup">Sign up</a>
+      <a href="sign.html" class="text-decoration-none link-signup">Sign up</a>
     </p>
   </div>
-
-  <!-- JavaScript section -->
-  <script>
-    // Toggle Dark Mode
-    const toggleBtn = document.getElementById('toggleDark');
-    toggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-    });
-
-    // Basic form validation
-    document.getElementById('loginForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value.trim();
-
-      if (!email.includes('@') || password.length < 4) {
-        alert("⚠️ Please enter a valid email and password (min 4 characters).");
-      } else {
-        alert(`Welcome back, ${email.split('@')[0]}!`);
-      }
-    });
-  </script>
+  <script src="login.js"></script>
 </body>
 </html>
