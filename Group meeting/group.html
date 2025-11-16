@@ -11,78 +11,67 @@
 </head>
 
 <body data-page="group">
-  <!-- Topbar -->
-  <header class="calendar_topbar">
-    <div class="brand_and_nav">
-      <button class="calendar_brand brand-btn" id="brand_menu" type="button"
-              aria-haspopup="dialog" aria-expanded="false" aria-controls="site_nav">
-        Planora
-      </button>
+  <!-- Global navbar (same as dashboard) -->
+<nav class="navbar navbar-expand-lg custom-navbar"> 
+  <div class="container-fluid px-4">
+
+    <!-- Left side: logo + settings -->
+    <div class="d-flex align-items-center gap-2">
+      <a class="navbar-brand fw-bold" href="#" id="logo-text">Planora</a>
     </div>
 
-
-    <div class="calendar_nav_right">
-      <button id="open_settings" class="icon-btn" type="button" title="Settings">
+    <!-- Right side: nav links + dark mode -->
+    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+      <li class="nav-item">
+        <a class="nav-link active" href="Homepage.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#"></a>
+      </li>
+      <li class="nav-item">
+        <button class="btn-darkmode" id="darkmode-toggle" aria-label="Toggle dark mode">
+          <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 0111.21 3a7 7 0 100 14 9 9 0 009.79-4.21z"/>
+          </svg>
+        </button>
+          <button class="btn-settings" id="open_settings" type="button" aria-label="Settings">
         <span class="material-symbols-rounded">settings</span>
       </button>
-    </div>
-  </header>
-
-  <!-- Global navbar (same as dashboard) -->
-  <nav id="site_nav" class="site-nav" aria-label="Site" hidden>
-    <div class="nav-backdrop" data-close></div>
-
-    <div class="nav-drawer" role="dialog" aria-modal="true" aria-labelledby="nav_title">
-      <div class="nav-head">
-        <h3 id="nav_title">Planora</h3>
-        <button class="icon-btn nav-close" type="button" title="Close" data-close>
-          <span class="material-symbols-rounded">close</span>
-        </button>
-      </div>
-
-      <ul class="nav-list">
-        <li><a href="dashboard.html" class="nav-link" data-href="dashboard.html">
-          <span class="material-symbols-rounded">home</span> Dashboard
-        </a></li>
-        <li><a href="tasks.html" class="nav-link" data-href="tasks.html">
-          <span class="material-symbols-rounded">checklist</span> Tasks
-        </a></li>
-        <li><a href="calendar.html" class="nav-link" data-href="calendar.html">
-          <span class="material-symbols-rounded">calendar_month</span> Calendar
-        </a></li>
-        <li><a href="analytics.html" class="nav-link" data-href="analytics.html">
-          <span class="material-symbols-rounded">bar_chart</span> Analytics
-        </a></li>
-        <li><a href="focus.html" class="nav-link" data-href="focus.html">
-          <span class="material-symbols-rounded">timer</span> Focus
-        </a></li>
-        <li><a href="group.html" class="nav-link" data-href="group.html">
-          <span class="material-symbols-rounded">group</span> Group
-        </a></li>
-        <li class="sep"></li>
-        <li><a href="settings.html" class="nav-link" data-href="settings.html">
-          <span class="material-symbols-rounded">settings</span> Settings
-        </a></li>
-      </ul>
-    </div>
-  </nav>
+      </li>
+    </ul>
+  </div>
+</nav>
 
   <main class="cal group-page">
     <!-- Intro / setup -->
     <section class="group-intro-card">
-      <h2>Plan a group meet</h2>
+        <h3 style="font-size: 28px;
+        font-weight: 800;
+        color: #3f3732;
+        margin: 0 0 14px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #d0c6c0;
+        display: inline-block;        ">
+        Plan a group meet
+        </h3>
       <p>Share this page with your group and let everyone mark when they are free.</p>
 
       <form class="group-setup-form" autocomplete="off">
-        <div class="field">
-          <label for="meet_title">Meet title</label>
-          <input id="meet_title" type="text" placeholder="Study session for CMP 340" />
-        </div>
+    <div class="two-cols">
+    <div class="field">
+        <label for="meet_title">Meet title</label>
+        <input id="meet_title" type="text" placeholder="Example: Study session for CMP 340" />
+    </div>
 
-        <div class="field">
-          <label for="participant_name">Your name</label>
-          <input id="participant_name" type="text" placeholder="Fedaa" />
-        </div>
+    <div class="field">
+        <label for="participant_name">Your name</label>
+        <input id="participant_name" type="text" placeholder="Example: Fedaa Elmahdi" />
+    </div>
+    </div>
+
 
         <div class="field field-inline">
           <div>

@@ -213,12 +213,12 @@
 }
 
 .avail-slot:hover .avail-slot-inner {
-  background: #E7DFE8;
+  background: #def9e5; 
 }
 
 .avail-slot.is-selected .avail-slot-inner {
-  background: #ddd5d0;
-  box-shadow: inset 0 0 0 1px #CFCACA;
+  background: #8fd19e; /* soft green */
+  box-shadow: inset 0 0 0 1px #5ba875;
 }
 
 .avail-slot:focus-visible .avail-slot-inner {
@@ -256,4 +256,32 @@
   .field-inline {
     grid-template-columns: 1fr;
   }
+}
+.btn-settings {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b3f38;
+}
+
+.btn-settings:hover {
+  background-color: #E7DFE8;
+}
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.group-setup-form input {
+  padding: 6px 10px;
+}
+
+.group-setup-form .field {
+  gap: 4px;
 }

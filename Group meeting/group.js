@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGroupPage();
   }
 
-  // If you already have nav highlighting code, keep it.
+  // Keep nav highlighting
   highlightActiveNavLink();
 });
 
@@ -39,10 +39,9 @@ function initGroupPage() {
   const summaryText = document.getElementById('summary_text');
   const titleInput = document.getElementById('meet_title');
 
-  let isDragging = false;
-  let dragMode = null; // 'select' or 'deselect'
+  if (!buildBtn || !gridContainer) return;
 
-  buildBtn?.addEventListener('click', () => {
+  buildBtn.addEventListener('click', () => {
     const startHour = parseInt(document.getElementById('start_hour').value, 10);
     const endHour = parseInt(document.getElementById('end_hour').value, 10);
     const dayCheckboxes = document.querySelectorAll('.days-checkboxes input[type="checkbox"]');
@@ -56,12 +55,15 @@ function initGroupPage() {
       return;
     }
 
-    const meetTitle = titleInput.value.trim();
+    const meetTitle = titleInput?.value.trim() || '';
     const subtitle = document.getElementById('avail_subtitle');
-    if (meetTitle) {
-      subtitle.textContent = `Click and drag over time slots to mark when you are free for “${meetTitle}”.`;
-    } else {
-      subtitle.textContent = 'Click and drag over time slots to mark when you are free.';
+
+    if (subtitle) {
+      if (meetTitle) {
+        subtitle.textContent = `Click time slots to mark when you are free for “${meetTitle}”.`;
+      } else {
+        subtitle.textContent = 'Click time slots to mark when you are free.';
+      }
     }
 
     renderAvailabilityGrid(gridContainer, days, startHour, endHour);
@@ -138,38 +140,12 @@ function initGroupPage() {
     }
 
     container.appendChild(inner);
-
-    // Drag handling for the whole grid
-    container.addEventListener('mousedown', e => {
-      const slot = e.target.closest('.avail-slot');
-      if (!slot) return;
-
-      isDragging = true;
-      const currentlySelected = slot.classList.contains('is-selected');
-      dragMode = currentlySelected ? 'deselect' : 'select';
-      toggleSlot(slot, dragMode === 'select');
-      updateSummary(container, summaryText);
-      e.preventDefault();
-    });
-
-    container.addEventListener('mouseover', e => {
-      if (!isDragging) return;
-      const slot = e.target.closest('.avail-slot');
-      if (!slot) return;
-      toggleSlot(slot, dragMode === 'select');
-      updateSummary(container, summaryText);
-    });
-
-    document.addEventListener('mouseup', () => {
-      isDragging = false;
-      dragMode = null;
-    }, { once: true });
   }
 
   function wireSlotEvents(container, summaryTextEl) {
     container.addEventListener('click', e => {
       const slot = e.target.closest('.avail-slot');
-      if (!slot || isDragging) return;
+      if (!slot) return;
 
       const nowSelected = !slot.classList.contains('is-selected');
       toggleSlot(slot, nowSelected);
