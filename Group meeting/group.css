@@ -1,0 +1,259 @@
+/* -------- Group Page -------- */
+.group-page {
+  display: grid;
+  gap: 18px;
+}
+
+/* Intro card / setup form */
+.group-intro-card {
+  background: #fff;
+  border: 1px solid #E5E1E6;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.group-intro-card h2 {
+  margin: 0 0 4px;
+  font-weight: 800;
+  color: #4b3f38;
+}
+
+.group-intro-card p {
+  margin: 0 0 14px;
+  color: #565254;
+}
+
+.group-setup-form {
+  display: grid;
+  gap: 12px;
+}
+
+.group-setup-form .field {
+  display: grid;
+  gap: 6px;
+}
+
+.group-setup-form label,
+.group-setup-form .label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b3f38;
+}
+
+.group-setup-form input,
+.group-setup-form select {
+  border-radius: 8px;
+  border: 1px solid #D0CFCF;
+  padding: 8px 10px;
+  font-size: 14px;
+  background: #faf9f8;
+}
+
+.group-setup-form input:focus,
+.group-setup-form select:focus {
+  outline: 2px solid #ddd5d0;
+  outline-offset: 1px;
+}
+
+.field-inline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.days-field .days-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 14px;
+}
+
+.days-field label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Reuse button styles */
+.btn.primary,
+.btn.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.btn.ghost {
+  background: #fff;
+  border-color: #D0CFCF;
+}
+
+/* Availability section */
+.availability-section {
+  background: #fff;
+  border: 1px solid #E5E1E6;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  display: grid;
+  gap: 12px;
+}
+
+.availability-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.availability-header h3 {
+  margin: 0;
+  font-weight: 800;
+  color: #4b3f38;
+}
+
+.availability-subtitle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #565254;
+}
+
+/* Legend */
+.availability-legend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #565254;
+}
+
+.legend-swatch {
+  width: 18px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid #CFCACA;
+}
+
+.legend-free {
+  background: #ddd5d0;
+}
+
+.legend-empty {
+  background: #f2f0ef;
+}
+
+/* Availability grid (When2Meet-ish) */
+.availability-grid {
+  border-radius: 12px;
+  border: 1px solid #E5E1E6;
+  overflow: hidden;
+  background: #f2f0ef;
+}
+
+.availability-grid-inner {
+  display: grid;
+  grid-auto-rows: 32px;
+}
+
+/* We'll set columns via inline style in JS */
+.avail-row {
+  display: contents; /* grid each cell individually */
+}
+
+.avail-cell {
+  border-bottom: 1px solid #E5E1E6;
+  border-right: 1px solid #E5E1E6;
+  font-size: 12px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avail-cell.time-header,
+.avail-cell.day-header {
+  background: #ddd5d0;
+  font-weight: 700;
+  color: #4b3f38;
+}
+
+.avail-cell.time-label {
+  background: #f7f5f4;
+  font-weight: 600;
+  color: #565254;
+  justify-content: flex-start;
+  padding-left: 8px;
+}
+
+/* Slots are buttons */
+.avail-slot {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.avail-slot-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: #f2f0ef;
+  transition: background-color .12s ease, box-shadow .12s ease;
+}
+
+.avail-slot:hover .avail-slot-inner {
+  background: #E7DFE8;
+}
+
+.avail-slot.is-selected .avail-slot-inner {
+  background: #ddd5d0;
+  box-shadow: inset 0 0 0 1px #CFCACA;
+}
+
+.avail-slot:focus-visible .avail-slot-inner {
+  outline: 2px solid #4b3f38;
+  outline-offset: -2px;
+}
+
+/* Footer */
+.availability-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.availability-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #565254;
+}
+
+.availability-summary .material-symbols-rounded {
+  font-size: 18px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .availability-grid-inner {
+    font-size: 11px;
+  }
+  .field-inline {
+    grid-template-columns: 1fr;
+  }
+}
