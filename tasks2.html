@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>To Do List</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link href="tasks2.css" rel="stylesheet">
+
+    </head>
+    <body>
+        <div class="container" id="mainCont">
+            <div class="row">
+
+                <div class="col">
+                    <h1>Tasks<img src="images/icon.png" id="taskIcon"></h1>
+                    <hr>
+                    
+                    <button class="BtnAdd">
+  
+                        <div class="sign">+</div>
+  
+                        <div class="text">Add Task</div>
+                    </button>
+
+                  
+                    <p id="key">
+                        <span id="personalKey">Personal</span>
+                        <span id="workKey">Work</span>
+                        <span id="otherKey">Other</span>
+                    </p>
+
+                    <form id="addingTask">
+
+                        <label for="taskName">Task Name:</label>
+                        <input name ="taskName" type="text" id="taskName" placeholder="eg. Study for Exam" required>
+
+                        <label for="dueDate">Due Date:</label>
+                        <input type="date" id="dueDate" name="dueDate" required>
+
+                        <label for="radio-inputs">Category:</label>
+                        <div class="radio-inputs">
+                            <label class="radio">
+                                <input type="radio" name="radio" checked="" value="Personal">
+                                <span class="name">Personal</span>
+                            </label>
+                            <label class="radio">
+                                <input type="radio" name="radio" value="Work">
+                                <span class="name">Work</span>
+                            </label>
+      
+                            <label class="radio">
+                                <input type="radio" name="radio" value="Other">
+                                <span class="name">Other</span>
+                            </label>
+                        </div>
+
+                       <button id="subBut" class="btn btn-primary subBtn" type="submit">Submit</button>
+                       <button id="cancel" class="btn btn-primary subBtn" type="button">Cancel</button>
+
+
+
+
+                    </form>
+                    
+
+                    <ul id="list-container">
+                        
+                    </ul>
+
+                    
+
+                </div>
+
+
+            </div>
+        </div>
+
+    
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="tasks2.js"></script>
+    </body>
+</html>
