@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Analytics</title>
+    
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-container" style="max-width: 800px;"> 
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h1>Focus Session Analytics</h1>
+            <p class="subtitle">Track your productivity and focus patterns</p>
+        </header>
+
+        <div class="summary-card">
+            <div class="summary-item">
+                <h3>Total Focus Time</h3>
+                <div class="focus-time" id="totalFocusTime">0m</div>
+            </div>
+            <div class="summary-item">
+                <h3>Sessions</h3>
+                <div class="session-count" id="totalSessions">0</div>
+            </div>
+        </div>
+
+        <div class="chart-container card">
+            <h2>Focus Sessions This Week</h2>
+            <div class="chart-wrapper">
+                <canvas id="weeklyChart"></canvas>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+        </div>
+
+        <div class="daily-breakdown card">
+            <h2>Daily Session Trend</h2>
+            <div class="chart-wrapper" style="position: relative; height: 300px; width: 100%;">
+                <canvas id="dailyLineChart"></canvas>
+            </div>
+        </div>
+
+        <div class="navigation" style="text-align: center; margin-top: 30px;">
+            <a href="Focus.html" class="nav-link" style="justify-content: center; display: inline-flex;">← Back to Timer</a>
+        </div>
+    </div>
+
+    <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading your focus data...</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Configuration: Mock Data
+            const demoData = {
+                days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                minutes: [45, 120, 60, 90, 30, 150, 75],
+                sessions: [2, 5, 3, 4, 1, 6, 3]
+            };
+
+            // 2. Calculate Totals
+            const totalMinutes = demoData.minutes.reduce((a, b) => a + b, 0);
+            const totalSessions = demoData.sessions.reduce((a, b) => a + b, 0);
+
+            // 3. Update Summary DOM
+            const timeEl = document.getElementById('totalFocusTime');
+            const sessEl = document.getElementById('totalSessions');
+            
+            // Check existence to prevent errors if Focus.js runs first and clears DOM
+            if (timeEl) timeEl.textContent = `${totalMinutes}m`;
+            if (sessEl) sessEl.textContent = totalSessions;
+
+            // 4. Initialize Chart.js (Weekly Bar Chart)
+            const ctxBar = document.getElementById('weeklyChart');
+            if (ctxBar) {
+                new Chart(ctxBar.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: demoData.days,
+                        datasets: [{
+                            label: 'Focus Minutes',
+                            data: demoData.minutes,
+                            backgroundColor: '#0ea5e9', 
+                            hoverBackgroundColor: '#2563eb',
+                            borderRadius: 6,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: '#e1e7f5', borderDash: [5, 5] }
+                            },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // 5. Render Daily Line Chart (REPLACED Cards Logic)
+            const ctxLine = document.getElementById('dailyLineChart');
+            if (ctxLine) {
+                new Chart(ctxLine.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: demoData.days,
+                        datasets: [{
+                            label: 'Sessions',
+                            data: demoData.sessions,
+                            borderColor: '#8b5cf6', // Purple
+                            backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderColor: '#8b5cf6',
+                            pointRadius: 5,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#152237',
+                                padding: 12,
+                                displayColors: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.parsed.y + ' sessions';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: '#e1e7f5', borderDash: [5, 5] },
+                                title: { display: true, text: 'Sessions' },
+                                ticks: { stepSize: 1, precision: 0 } // Integers only
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="Focus.js"></script>
+</body>
+</html>
