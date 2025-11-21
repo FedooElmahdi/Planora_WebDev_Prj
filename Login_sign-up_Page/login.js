@@ -1,15 +1,4 @@
-// ============================================
-// PLANORA - JavaScript
-// Author: Fedaa Elmahdi
-// Description: Handles dark mode toggle & form validation
-// ============================================
 
-// 🌙 Toggle Dark Mode
-const toggleBtn = document.getElementById('darkmode-toggle');
-
-toggleBtn.addEventListener('click', () => {
-  document.body.classList.toggle('dark-mode');
-});
 // 🧠 Basic Form Validation
 const loginForm = document.getElementById('loginForm');
 
