@@ -6,7 +6,9 @@
   <title>Planora — Dashboard</title>
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="base.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
@@ -77,38 +79,84 @@
 
     <!-- Widgets-->
     <section class="dashboard-grid one-row">
-      <button class="widget" data-href="tasks.html">
-        <span class="material-symbols-rounded">checklist</span>
-        <h4>Tasks</h4>
-        <p>View and manage to-dos</p>
-      </button>
+  <button class="widget widget--tasks" data-href="tasks.html">
+    <div class="widget-pill">
+      <span class="widget-icon material-symbols-rounded">checklist</span>
+      <span class="widget-label">Tasks</span>
+    </div>
+    <div class="widget-main">
+      <h4>Today’s tasks</h4>
+      <p>Stay on top of your to-dos.</p>
+    </div>
+    <div class="widget-meta">
+      <span class="widget-count">8 tasks</span>
+      <span class="widget-link">Open</span>
+    </div>
+  </button>
 
-      <button class="widget" data-href="calendar.html">
-        <span class="material-symbols-rounded">calendar_month</span>
-        <h4>Calendar</h4>
-        <p>See events & time</p>
-      </button>
+  <button class="widget widget--calendar" data-href="calendar.html">
+    <div class="widget-pill">
+      <span class="widget-icon material-symbols-rounded">calendar_month</span>
+      <span class="widget-label">Calendar</span>
+    </div>
+    <div class="widget-main">
+      <h4>Today’s schedule</h4>
+      <p>See what’s coming up.</p>
+    </div>
+    <div class="widget-meta">
+      <span class="widget-count">3 events</span>
+      <span class="widget-link">View</span>
+    </div>
+  </button>
 
-      <button class="widget" data-href="analytics.html">
-        <span class="material-symbols-rounded">bar_chart</span>
-        <h4>Analytics</h4>
-        <p>Progress & insights</p>
-      </button>
+  <button class="widget widget--analytics" data-href="analytics.html">
+    <div class="widget-pill">
+      <span class="widget-icon material-symbols-rounded">bar_chart</span>
+      <span class="widget-label">Analytics</span>
+    </div>
+    <div class="widget-main">
+      <h4>Progress</h4>
+      <p>Track how you’re doing.</p>
+    </div>
+    <div class="widget-meta">
+      <span class="widget-count">Weekly</span>
+      <span class="widget-link">Details</span>
+    </div>
+  </button>
 
-      <button class="widget" data-href="focus.html">
-        <span class="material-symbols-rounded">timer</span>
-        <h4>Focus</h4>
-        <p>Start a session</p>
-      </button>
+  <button class="widget widget--focus" data-href="focus.html">
+    <div class="widget-pill">
+      <span class="widget-icon material-symbols-rounded">timer</span>
+      <span class="widget-label">Focus</span>
+    </div>
+    <div class="widget-main">
+      <h4>Focus session</h4>
+      <p>Start a deep work timer.</p>
+    </div>
+    <div class="widget-meta">
+      <span class="widget-count">25 min</span>
+      <span class="widget-link">Start</span>
+    </div>
+  </button>
 
-      <button class="widget" data-href="group.html">
-        <span class="material-symbols-rounded">group</span>
-        <h4>Group</h4>
-        <p>Collaborate</p>
-      </button>
-    </section>
+  <button class="widget widget--group" data-href="group.html">
+    <div class="widget-pill">
+      <span class="widget-icon material-symbols-rounded">group</span>
+      <span class="widget-label">Group</span>
+    </div>
+    <div class="widget-main">
+      <h4>Collaboration</h4>
+      <p>Shared tasks and events.</p>
+    </div>
+    <div class="widget-meta">
+      <span class="widget-count">4 members</span>
+      <span class="widget-link">Open</span>
+    </div>
+  </button>
+</section>
+
   </main>
 
-  <script defer src="java.js"></script>
+  <script defer src="script.js"></script>
 </body>
 </html>
