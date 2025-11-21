@@ -1,1 +1,324 @@
+/* ============================================
+   1. ROOT VARIABLES 
+   ============================================ */
+:root {
+  --bg-base: #f5f7fb;
+  --bg-spot: #dceafe;
 
+  --surface: #ffffff;
+  --surface-alt: #eef2ff;
+
+  --border-subtle: #e1e7f5;
+
+  --text-main: #152237;
+  --text-muted: #6b7280;
+
+  /* Accent Palette */
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #e1ecff;
+
+  --accent-teal: #0ea5e9;
+  --accent-teal-soft: #e0f5ff;
+
+  --accent-green: #22c55e;
+  --accent-green-soft: #e4ffe9;
+
+  --accent-orange: #fb923c;
+  --accent-orange-soft: #fff2e5;
+
+  --accent-pink: #ec4899;
+  --accent-pink-soft: #ffe4f3;
+
+  --accent-purple: #8b5cf6;
+  --accent-purple-soft: #f1e9ff;
+
+  /* Default Accent */
+  --accent: var(--accent-blue);
+  --accent-soft: var(--accent-blue-soft);
+
+  --scrollbar: #d0d7ee;
+  --shadow-soft: 0 10px 40px rgba(15, 23, 42, 0.16);
+}
+
+/* ============================================
+   2. GLOBAL RESETS
+   ============================================ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   3. GLOBAL TYPOGRAPHY + BACKGROUND
+   ============================================ */
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+               "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 16px;
+  color: var(--text-main);
+
+  /* Animated App-Wide Background */
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(220, 234, 254, 0.95) 0%,
+      rgba(220, 234, 254, 0.6) 24%,
+      rgba(232, 239, 254, 0.3) 46%,
+      var(--bg-base) 70%,
+      #e9edf7 100%
+    );
+  background-color: var(--bg-base);
+  background-attachment: fixed;
+
+  animation: gradientWave 18s ease-in-out infinite;
+}
+
+@keyframes gradientWave {
+  0% {
+    background-position: 50% 30%;
+    background-size: 100%;
+  }
+  50% {
+    background-position: 52% 35%;
+    background-size: 115%;
+  }
+  100% {
+    background-position: 50% 30%;
+    background-size: 100%;
+  }
+}
+
+/* ============================================
+   4. GLOBAL ELEMENTS (buttons, cards, layout)
+   ============================================ */
+button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+button:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.icon-btn {
+  background: transparent;
+  border: 0;
+  padding: 6px;
+}
+
+/* Layout Wrapper */
+.page-container,
+.cal {
+  max-width: 960px;
+  margin: 80px auto 48px;
+  padding: 0 12px;
+}
+
+/* Base Card Component */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+}
+
+/* Floating Action Button */
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+
+  padding: 10px 14px;
+  border: 0;
+
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+
+  box-shadow: var(--shadow-soft);
+}
+
+/* Text Helpers */
+.text-main { color: var(--text-main); }
+.text-muted { color: var(--text-muted); }
+
+/* ============================================
+   5. TOPBAR 
+   ============================================ */
+.calendar_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 8px 12px;
+
+  background: rgba(245, 247, 251, 0.92);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand_and_nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-btn,
+.calendar_brand {
+  font-weight: 800;
+  font-size: 18px;
+  padding: 6px 8px;
+
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+
+  border-radius: 8px;
+}
+
+.brand-btn:hover,
+.calendar_brand:hover {
+  background: var(--accent-soft);
+}
+
+/* ============================================
+   6. GLOBAL NAVIGATION DRAWER
+   ============================================ */
+/* ---- Global Navbar ---- */
+.site-nav[hidden] { display: none; }
+
+.site-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.nav-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15,23,42,0.30);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+
+.site-nav.open .nav-backdrop {
+  opacity: 1;
+}
+
+.nav-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: min(320px, 92vw);
+
+  background: var(--surface);
+  border-right: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+
+  transform: translateX(-16px);
+  opacity: 0;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.site-nav.open .nav-drawer {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.nav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+
+  background: var(--surface-alt);
+}
+
+.nav-head h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.nav-list .sep {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 6px 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+
+  color: var(--text-main);
+  border: 1px solid transparent;
+}
+
+.nav-link .material-symbols-rounded {
+  color: var(--text-muted);
+}
+
+.nav-link:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-subtle);
+}
+
+.nav-link.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f9fafb;
+}
+
+
+/* ============================================
+   7. UTILITIES
+   ============================================ */
+.hidden {
+  display: none !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 6px;
+}
