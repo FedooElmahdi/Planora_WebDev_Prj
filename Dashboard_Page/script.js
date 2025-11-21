@@ -57,10 +57,29 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
+function loadDashboardData() {
+  const raw = localStorage.getItem("planora.events.v1");
+  let events = [];
+
+  try { events = JSON.parse(raw) || []; } catch {}
+
+  const tasks = events.filter(e => e.type === "task");
+  const calendarEvents = events.filter(e => e.type === "event");
+
+  const todayISO = new Date().toISOString().split("T")[0];
+  const todaysEvents = calendarEvents.filter(e => e.date === todayISO);
+
+  document.querySelector(".widget--tasks .widget-count").textContent = tasks.length + " tasks";
+  document.querySelector(".widget--calendar .widget-count").textContent = todaysEvents.length + " events";
+}
+
+loadDashboardData();
+
+
     return;
   }
 
-  /* Calendr Page */
+  /* Calendar Page */
 
   if (!document.getElementById("period") ||
       !document.getElementById("monthView") ||
@@ -69,7 +88,14 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const STORAGE_KEY = "planora.events.v1";
-  const COLORS = ["#847577", "#E7DFE8", "#CFD2CD"];
+const COLORS = [
+  "#2563eb", // blue
+  "#0ea5e9", // teal
+  "#22c55e", // green
+  "#fb923c", // orange
+  "#ec4899", // pink
+  "#8b5cf6"  // purple
+];
 
   let view = "month";
   let cursor = startOfDay(new Date());
