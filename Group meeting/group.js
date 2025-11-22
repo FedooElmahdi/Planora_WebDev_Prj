@@ -182,3 +182,4 @@ function initGroupPage() {
     return `${hour12}:00 ${suffix}`;
   }
 }
+
