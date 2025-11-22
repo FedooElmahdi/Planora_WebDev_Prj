@@ -1,4 +1,43 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const brandBtn = document.getElementById("brand_menu");
+   const nav = document.getElementById("site_nav");
+
+  if (brandBtn && nav) {
+    const backdrop = nav.querySelector(".nav-backdrop");
+    const closeBtns = nav.querySelectorAll("[data-close]");
+    const links = nav.querySelectorAll(".nav-link[data-href]");
+
+    function openNav() {
+      nav.hidden = false;
+      requestAnimationFrame(function () { nav.classList.add("open"); });
+      brandBtn.setAttribute("aria-expanded", "true");
+      const first = nav.querySelector(".nav-link");
+      if (first) first.focus();
+    }
+
+    function closeNav() {
+      nav.classList.remove("open");
+      brandBtn.setAttribute("aria-expanded", "false");
+      setTimeout(function () { nav.hidden = true; }, 180);
+      brandBtn.focus();
+    }
+
+    brandBtn.addEventListener("click", function () {
+      if (nav.hidden) openNav(); else closeNav();
+    });
+
+    if (backdrop) backdrop.addEventListener("click", closeNav);
+    closeBtns.forEach(function (b) { b.addEventListener("click", closeNav); });
+
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        const href = a.getAttribute("data-href");
+        if (href) window.location.href = href;
+      });
+    });
+  }
+
   const page = document.body.dataset.page;
 
   if (page === 'group') {

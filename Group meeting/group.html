@@ -8,43 +8,68 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="group.css" />
+  <link rel="stylesheet" href="../Default_Stylesheet\base.css" />
+  <link rel="stylesheet" href="../Dashboard_Page/styles.css" />
 </head>
 
 <body data-page="group">
-  <!-- Global navbar (same as dashboard) -->
- <nav class="navbar navbar-expand-lg custom-navbar">
-  <div class="container-fluid px-4">
-    <a class="navbar-brand fw-bold" href="#" id="logo-text">Planora</a>
-    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-      <li class="nav-item">
-        <a class="nav-link" href="Login_sign-up_Page\Homepage.html">Home</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="Dashboard_Page\dashboard.html">Dashboard</a>
 
-      <li class="nav-item d-flex align-items-center">
-        <button
-          class="btn-darkmode nav-link p-0 d-flex align-items-center justify-content-center"
-          id="darkmode-toggle"
-          type="button"
-          aria-label="Toggle dark mode"        >
-          <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="25" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 0111.21 3a7 7 0 100 14 9 9 0 009.79-4.21z"/>
-          </svg>
-        </button>
-      </li>
+  <header class="calendar_topbar">
+    <div class="brand_and_nav">
+      <button class="calendar_brand brand-btn" id="brand_menu" type="button"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="site_nav">
+        Planora
+      </button>
+    </div><h3 class="calendar_header">Group</h3>
+  </header>
+  <!-- Global navbar -->
+   <nav id="site_nav" class="site-nav" aria-label="Site" hidden>
+  <div class="nav-backdrop" data-close></div>
 
-      <li class="nav-item d-flex align-items-center">
-        <button class="btn-settings" id="open_settings" type="button" aria-label="Settings">
-          <span class="material-symbols-rounded">settings</span>
-        </button>
-      </li>
+  <div class="nav-drawer" role="dialog" aria-modal="true" aria-labelledby="nav_title">
+    <div class="nav-head">
+      <h3 id="nav_title">Planora</h3>
+      <button class="icon-btn nav-close" type="button" title="Close" data-close>
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+
+    <ul class="nav-list">
+      <li><a href="../Dashboard_Page/dashboard.html" class="nav-link" data-href="../Dashboard_Page/dashboard.html">
+        <span class="material-symbols-rounded">home</span> Dashboard
+      </a></li>
+
+      <li><a href="../web app tasks page/tasks2.html" class="nav-link" data-href="../web app tasks page/tasks2.html">
+        <span class="material-symbols-rounded">checklist</span> Tasks
+      </a></li>
+
+      <li><a href="../Calendar_Page/calendar.html" class="nav-link" data-href="../Calendar_Page/calendar.html">
+        <span class="material-symbols-rounded">calendar_month</span> Calendar
+      </a></li>
+
+      <li><a href="../Updated_Focus_and_Analytics/Analytics.html" class="nav-link" data-href="../Updated_Focus_and_Analytics/Analytics.html">
+        <span class="material-symbols-rounded">bar_chart</span> Analytics
+      </a></li>
+
+      <li><a href="../Updated_Focus_and_Analytics/Focus.html" class="nav-link" data-href="../Updated_Focus_and_Analytics/Focus.html">
+        <span class="material-symbols-rounded">timer</span> Focus
+      </a></li>
+
+      <li><a href="group.html" class="nav-link" data-href="group.html">
+        <span class="material-symbols-rounded">group</span> Group
+      </a></li>
+
+      <li class="sep"></li>
+
+      <li><a href="../Dashboard_Page/settings.html" class="nav-link" data-href="../Dashboard_Page/settings.html">
+        <span class="material-symbols-rounded">settings</span> Settings
+      </a></li>
     </ul>
-
   </div>
 </nav>
 
-  <main class="cal group-page">
+    
+    <main class="cal group-page">
     <!-- Intro / setup -->
     <section class="group-intro-card">
       <h3 class="group-title">
@@ -155,8 +180,10 @@
       </footer>
     </section>
   </main>
+<script defer src="../Default_Stylesheet/base.css"></script>
+<script defer src="group.js"></script>
+<script defer src="theme-toggle.js"></script>
 
-  <script defer src="group.js"></script>
-  <script src="theme-toggle.js"></script>
+
 </body>
 </html>
