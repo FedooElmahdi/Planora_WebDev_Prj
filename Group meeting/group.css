@@ -1,27 +1,231 @@
-/* -------- Group Page -------- */
-.group-page {
+/* 1. ROOT VARIABLES (LIGHT MODE DEFAULT) */
+:root {
+  --bg-base: #f5f7fb;
+  --bg-spot: #dceafe;
+
+  --surface: #ffffff;
+  --surface-alt: #eef2ff;
+
+  --border-subtle: #e1e7f5;
+
+  --text-main: #152237;
+  --text-muted: #6b7280;
+
+  /* Accent Palette */
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #e1ecff;
+
+  --accent-teal: #0ea5e9;
+  --accent-teal-soft: #e0f5ff;
+
+  --accent-green: #22c55e;
+  --accent-green-soft: #e4ffe9;
+
+  --accent-orange: #fb923c;
+  --accent-orange-soft: #fff2e5;
+
+  --accent-pink: #ec4899;
+  --accent-pink-soft: #ffe4f3;
+
+  --accent-purple: #8b5cf6;
+  --accent-purple-soft: #f1e9ff;
+
+  /* Default Accent */
+  --accent: var(--accent-blue);
+  --accent-soft: var(--accent-blue-soft);
+
+  --scrollbar: #d0d7ee;
+  --shadow-soft: 0 10px 40px rgba(15, 23, 42, 0.16);
+
+  /* Group-specific tokens */
+  --group-card-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+
+  --group-grid-bg: #f2f4fb;
+  --group-grid-header-bg: var(--accent-soft);
+  --group-grid-time-bg: #edf0fb;
+
+  --group-slot-bg: #edf1ff;
+  --group-slot-hover-bg: var(--accent-teal-soft);
+  --group-slot-selected-bg: var(--accent-green-soft);
+  --group-slot-selected-border: var(--accent-green);
+
+  --placeholder: #a6aec4;
+
+  /* Light-mode background (gradient) */
+  --auth-bg:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(220, 234, 254, 0.9) 0%,
+      rgba(220, 234, 254, 0.55) 22%,
+      rgba(232, 239, 254, 0.25) 46%,
+      var(--bg-base) 70%,
+      #e9edf7 100%
+    );
+}
+
+/* 2. DARK MODE VARIABLE OVERRIDES */
+:root.dark-mode {
+  --bg-base: #050816;
+  --bg-spot: #1e293b;
+
+  --surface: #0b1020;
+  --surface-alt: #111827;
+
+  --border-subtle: #1f2937;
+
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+
+  --accent: #60a5fa;
+  --accent-soft: rgba(37, 99, 235, 0.16);
+
+  --accent-purple: #a855f7;
+  --accent-purple-soft: rgba(168, 85, 247, 0.16);
+
+  --accent-green: #22c55e;
+  --accent-green-soft: rgba(34, 197, 94, 0.18);
+
+  --scrollbar: #374151;
+
+  /* SOLID BACKGROUND IN DARK MODE */
+  --auth-bg: #0b0f19;
+}
+
+/* 3. GLOBAL RESETS */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* 4. BACKGROUND + TYPOGRAPHY */
+body {
+  background: var(--auth-bg);
+  background-attachment: fixed;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+               "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+/* 5. NAVBAR (match auth/homepage style) */
+.custom-navbar {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+  padding: 0.75rem 1rem;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+.navbar-brand {
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 1.3rem;
+  transition: color 0.2s ease;
+}
+.navbar-brand:hover {
+  color: var(--accent);
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  margin-left: 1.2rem;
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  padding-block: 0.25rem;
+  border-radius: 8px;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent) !important;
+  background-color: var(--accent-soft);
+}
+
+/* Navbar darker in dark mode */
+.dark-mode .custom-navbar {
+  background-color: rgba(15, 23, 42, 0.96);
+  border-bottom-color: #111827;
+}
+
+/* 6. DARK MODE BUTTON (supports PNG or SVG icon) */
+.btn-darkmode {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.6rem;
+}
+
+.btn-darkmode img,
+.btn-darkmode svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 1px;
+}
+
+.dark-mode .btn-darkmode img,
+.dark-mode .btn-darkmode svg {
+  filter: invert(100%);
+}
+
+/* Settings button next to dark mode */
+.btn-settings {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  margin-left: 4px;
+}
+
+.btn-settings:hover {
+  background-color: var(--accent-soft);
+}
+
+/* 7. GROUP PAGE LAYOUT */
+.cal.group-page {
+  max-width: 960px;
+  margin: 80px auto 40px;
+  padding: 0 12px;
   display: grid;
   gap: 18px;
 }
 
-/* Intro card / setup form */
+/* 8. INTRO CARD / SETUP FORM */
 .group-intro-card {
-  background: #fff;
-  border: 1px solid #E5E1E6;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 16px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: var(--group-card-shadow);
 }
 
-.group-intro-card h2 {
-  margin: 0 0 4px;
+.group-intro-card h3 {
+  margin: 0 0 8px;
   font-weight: 800;
-  color: #4b3f38;
+  color: var(--text-main);
 }
 
 .group-intro-card p {
   margin: 0 0 14px;
-  color: #565254;
+  color: var(--text-muted);
 }
 
 .group-setup-form {
@@ -38,24 +242,51 @@
 .group-setup-form .label {
   font-size: 14px;
   font-weight: 600;
-  color: #4b3f38;
+  color: var(--text-main);
 }
 
 .group-setup-form input,
 .group-setup-form select {
   border-radius: 8px;
-  border: 1px solid #D0CFCF;
+  border: 1px solid var(--border-subtle);
   padding: 8px 10px;
   font-size: 14px;
-  background: #faf9f8;
+  background: var(--surface-alt);
+  color: var(--text-main);
+}
+
+.group-setup-form input::placeholder {
+  color: var(--placeholder);
 }
 
 .group-setup-form input:focus,
 .group-setup-form select:focus {
-  outline: 2px solid #ddd5d0;
-  outline-offset: 1px;
+  outline: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.12rem rgba(37, 99, 235, 0.25);
 }
 
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.group-setup-form .field {
+  gap: 4px;
+}
+
+.group-intro-card .group-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border-subtle);
+  display: inline-block;
+}
+
+/* 9. INLINE FIELDS */
 .field-inline {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -73,29 +304,49 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  color: var(--text-main);
 }
 
-/* Reuse button styles */
+/* 10. BUTTONS */
 .btn.primary,
 .btn.ghost {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 14px;
+  border-radius: 999px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+.btn.primary:hover {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
 }
 
 .btn.ghost {
-  background: #fff;
-  border-color: #D0CFCF;
+  background: var(--surface);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+}
+.btn.ghost:hover {
+  background: var(--accent-soft);
 }
 
-/* Availability section */
+/* 11. AVAILABILITY SECTION */
 .availability-section {
-  background: #fff;
-  border: 1px solid #E5E1E6;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 16px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: var(--group-card-shadow);
   display: grid;
   gap: 12px;
 }
@@ -111,13 +362,13 @@
 .availability-header h3 {
   margin: 0;
   font-weight: 800;
-  color: #4b3f38;
+  color: var(--text-main);
 }
 
 .availability-subtitle {
   margin: 4px 0 0;
   font-size: 14px;
-  color: #565254;
+  color: var(--text-muted);
 }
 
 /* Legend */
@@ -133,30 +384,30 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #565254;
+  color: var(--text-muted);
 }
 
 .legend-swatch {
   width: 18px;
   height: 12px;
   border-radius: 999px;
-  border: 1px solid #CFCACA;
+  border: 1px solid var(--border-subtle);
 }
 
 .legend-free {
-  background: #ddd5d0;
+  background: var(--group-slot-selected-bg);
 }
 
 .legend-empty {
-  background: #f2f0ef;
+  background: var(--group-slot-bg);
 }
 
-/* Availability grid (When2Meet-ish) */
+/* 12. AVAILABILITY GRID */
 .availability-grid {
   border-radius: 12px;
-  border: 1px solid #E5E1E6;
+  border: 1px solid var(--border-subtle);
   overflow: hidden;
-  background: #f2f0ef;
+  background: var(--group-grid-bg);
 }
 
 .availability-grid-inner {
@@ -166,30 +417,32 @@
 
 /* We'll set columns via inline style in JS */
 .avail-row {
-  display: contents; /* grid each cell individually */
+  display: contents;
 }
 
 .avail-cell {
-  border-bottom: 1px solid #E5E1E6;
-  border-right: 1px solid #E5E1E6;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
   font-size: 12px;
   padding: 4px 6px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--group-grid-bg);
+  color: var(--text-main);
 }
 
 .avail-cell.time-header,
 .avail-cell.day-header {
-  background: #ddd5d0;
+  background: var(--group-grid-header-bg);
   font-weight: 700;
-  color: #4b3f38;
+  color: var(--text-main);
 }
 
 .avail-cell.time-label {
-  background: #f7f5f4;
+  background: var(--group-grid-time-bg);
   font-weight: 600;
-  color: #565254;
+  color: var(--text-muted);
   justify-content: flex-start;
   padding-left: 8px;
 }
@@ -204,29 +457,29 @@
   padding: 0;
 }
 
-.avail-slot-inner {
+.avail-slot-inner {  
   width: 100%;
   height: 100%;
   border-radius: 0;
-  background: #f2f0ef;
-  transition: background-color .12s ease, box-shadow .12s ease;
+  background: var(--group-slot-bg);
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .avail-slot:hover .avail-slot-inner {
-  background: #def9e5; 
+  background: var(--group-slot-hover-bg);
 }
 
 .avail-slot.is-selected .avail-slot-inner {
-  background: #8fd19e; /* soft green */
-  box-shadow: inset 0 0 0 1px #5ba875;
+  background: var(--group-slot-selected-bg);
+  box-shadow: inset 0 0 0 1px var(--group-slot-selected-border);
 }
 
 .avail-slot:focus-visible .avail-slot-inner {
-  outline: 2px solid #4b3f38;
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
-/* Footer */
+/* 13. FOOTER */
 .availability-footer {
   display: flex;
   align-items: center;
@@ -241,47 +494,41 @@
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: #565254;
+  color: var(--text-muted);
 }
 
 .availability-summary .material-symbols-rounded {
   font-size: 18px;
 }
 
-/* Responsive tweaks */
+/* 14. RESPONSIVE TWEAKS */
 @media (max-width: 720px) {
   .availability-grid-inner {
     font-size: 11px;
   }
-  .field-inline {
+  .field-inline,
+  .two-cols {
     grid-template-columns: 1fr;
   }
 }
-.btn-settings {
-  border: 0;
-  background: transparent;
-  padding: 4px;
-  border-radius: 999px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #4b3f38;
+
+/* 15. SCROLLBAR (optional) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 6px;
 }
 
-.btn-settings:hover {
-  background-color: #E7DFE8;
-}
-.two-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.group-setup-form input {
-  padding: 6px 10px;
-}
-
-.group-setup-form .field {
-  gap: 4px;
+/* 16. Force group title to follow theme colors */
+.group-intro-card h3,
+.group-intro-card .group-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-main) !important;
+  margin: 0 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border-subtle);
+  display: inline-block;
 }

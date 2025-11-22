@@ -12,36 +12,35 @@
 
 <body data-page="group">
   <!-- Global navbar (same as dashboard) -->
-<nav class="navbar navbar-expand-lg custom-navbar"> 
+ <nav class="navbar navbar-expand-lg custom-navbar">
   <div class="container-fluid px-4">
-
-    <!-- Left side: logo + settings -->
-    <div class="d-flex align-items-center gap-2">
-      <a class="navbar-brand fw-bold" href="#" id="logo-text">Planora</a>
-    </div>
-
-    <!-- Right side: nav links + dark mode -->
+    <a class="navbar-brand fw-bold" href="#" id="logo-text">Planora</a>
     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
       <li class="nav-item">
-        <a class="nav-link active" href="Homepage.html">Home</a>
+        <a class="nav-link" href="Homepage.html">Home</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="#"></a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#"></a>
-      </li>
-      <li class="nav-item">
-        <button class="btn-darkmode" id="darkmode-toggle" aria-label="Toggle dark mode">
-          <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+
+      <li class="nav-item d-flex align-items-center">
+        <button
+          class="btn-darkmode nav-link p-0 d-flex align-items-center justify-content-center"
+          id="darkmode-toggle"
+          type="button"
+          aria-label="Toggle dark mode"        >
+          <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="25" fill="currentColor" viewBox="0 0 24 24">
             <path d="M21 12.79A9 9 0 0111.21 3a7 7 0 100 14 9 9 0 009.79-4.21z"/>
           </svg>
         </button>
-          <button class="btn-settings" id="open_settings" type="button" aria-label="Settings">
-        <span class="material-symbols-rounded">settings</span>
-      </button>
+      </li>
+
+      <li class="nav-item d-flex align-items-center">
+        <button class="btn-settings" id="open_settings" type="button" aria-label="Settings">
+          <span class="material-symbols-rounded">settings</span>
+        </button>
       </li>
     </ul>
+
   </div>
 </nav>
 
@@ -163,5 +162,6 @@
   </main>
 
   <script defer src="group.js"></script>
+  <script src="theme-toggle.js"></script>
 </body>
 </html>
