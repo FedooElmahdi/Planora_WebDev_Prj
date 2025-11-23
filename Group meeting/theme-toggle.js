@@ -1,17 +1,25 @@
-(function () {
+/* theme-toggle.js */
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('darkmode-toggle');
   const root = document.documentElement;
-  const THEME_KEY = "planora-theme";
-
-  const stored = localStorage.getItem(THEME_KEY);
-  if (stored === "dark") {
-    root.classList.add("dark-mode");
+  
+  // 1. Check saved preference
+  const currentTheme = localStorage.getItem('theme');
+  if (currentTheme === 'dark') {
+    root.classList.add('dark-mode');
   }
 
-  const toggleBtn = document.getElementById("darkmode-toggle");
-  if (!toggleBtn) return;
-
-  toggleBtn.addEventListener("click", () => {
-    const isDark = root.classList.toggle("dark-mode");
-    localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
-  });
-})();
+  // 2. Handle click
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      root.classList.toggle('dark-mode');
+      
+      // Save preference
+      if (root.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+    });
+  }
+});
