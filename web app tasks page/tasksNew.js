@@ -1,46 +1,3 @@
-document.addEventListener("DOMContentLoaded", function () {
-
-  /* Global Navbar */
-  const brandBtn = document.getElementById("brand_menu");
-  const nav = document.getElementById("site_nav");
-
-  if (brandBtn && nav) {
-    const backdrop = nav.querySelector(".nav-backdrop");
-    const closeBtns = nav.querySelectorAll("[data-close]");
-    const links = nav.querySelectorAll(".nav-link[data-href]");
-
-    function openNav() {
-      nav.hidden = false;
-      requestAnimationFrame(function () { nav.classList.add("open"); });
-      brandBtn.setAttribute("aria-expanded", "true");
-      const first = nav.querySelector(".nav-link");
-      if (first) first.focus();
-    }
-
-    function closeNav() {
-      nav.classList.remove("open");
-      brandBtn.setAttribute("aria-expanded", "false");
-      setTimeout(function () { nav.hidden = true; }, 180);
-      brandBtn.focus();
-    }
-
-    brandBtn.addEventListener("click", function () {
-      if (nav.hidden) openNav(); else closeNav();
-    });
-
-    if (backdrop) backdrop.addEventListener("click", closeNav);
-    closeBtns.forEach(function (b) { b.addEventListener("click", closeNav); });
-
-    links.forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        const href = a.getAttribute("data-href");
-        if (href) window.location.href = href;
-      });
-    });
-  }
-})
-
 
 const btnAddTask = document.querySelector(".BtnAdd"); 
 const btnCancel = document.getElementById('cancel');
@@ -181,5 +138,59 @@ function showTask(){
 
 showTask();
 
+// [PART C: NAVIGATION LOGIC]
+function initNavigation() {
+    const nav = document.getElementById('site_nav');
+    const navBtn = document.getElementById('nav_btn');
+    const closeElements = document.querySelectorAll('[data-close]');
+
+    if (!nav || !navBtn) return;
+
+    // Open Nav
+    navBtn.addEventListener('click', () => {
+        nav.hidden = false;
+        setTimeout(() => nav.classList.add('open'), 10);
+    });
+
+    // Close Nav
+    closeElements.forEach(el => {
+        el.addEventListener('click', () => {
+            nav.classList.remove('open');
+            setTimeout(() => {
+                nav.hidden = true;
+            }, 300); // Matches CSS transition
+        });
+    });
+}
+// [PART D: THEME LOGIC]
+function initTheme() {
+    const root = document.documentElement;
+    const THEME_KEY = "planora-theme";
+    const toggleBtn = document.getElementById("darkmode-toggle");
+
+    // 1. Check Local Storage on load
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "dark") {
+        root.classList.add("dark-mode");
+    }
+
+    if (!toggleBtn) return;
+
+    // 2. Toggle on click
+    toggleBtn.addEventListener("click", () => {
+        const isDark = root.classList.toggle("dark-mode");
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        
+        // Optional: Animate the icon slightly
+        toggleBtn.style.transform = 'scale(0.9)';
+        setTimeout(() => toggleBtn.style.transform = 'scale(1)', 150);
+    });
+}
+
+// === UPDATE THE DOMContentLoaded LISTENER ===
+document.addEventListener('DOMContentLoaded', () => {
+    initNavigation(); // Existing
+    initTheme();      // <--- NEW: Add this line
+})
 
 
