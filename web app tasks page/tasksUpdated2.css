@@ -136,7 +136,7 @@ input[type="date"] {
 }
 
 /* Buttons inside form */
-.subBtn {
+.subBtn{
   background: #2563eb;
   color: #ffffff;
   border: none;
@@ -147,11 +147,11 @@ input[type="date"] {
   font-family: inherit;
 }
 
-.subBtn:hover {
+.subBtn:hover{
   background: #0ea5e9;
 }
 
-.subBtn:active {
+.subBtn:active{
   transform: scale(.97);
 }
 
@@ -269,160 +269,167 @@ input[type="date"] {
   opacity: .6;
   background: #eef2ff;
 }
-
 /* ============================================
-   5. TOPBAR 
+   8. DARK MODE & HEADER EXTENSIONS
    ============================================ */
+/* DARK MODE VARIABLES */
+:root.dark-mode {
+  --bg-base: #050816;
+  --bg-spot: #1e293b;
+  --surface: #0b1020;
+  --surface-alt: #111827;
+  --border-subtle: #1f2937;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  
+  /* Brightened Accents for Dark Backgrounds */
+  --accent: #60a5fa;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --accent-teal: #38bdf8; 
+  --accent-teal-soft: rgba(56, 189, 248, 0.15);
+  --accent-purple: #a855f7;
+  --accent-purple-soft: rgba(168, 85, 247, 0.18);
+  --accent-green: #22c55e;
+  --accent-green-soft: rgba(34, 197, 94, 0.18);
+  --scrollbar: #374151;
+
+  /* Sister Page Gradient Definition */
+  --auth-bg: radial-gradient(
+      circle at 50% 30%,
+      #0a0f1f 0%,
+      #0e1629 40%,
+      #0b1020 70%,
+      #050816 100%
+    );
+}
+
+/* FIX 1: Override base.css body background using the sister page gradient */
+:root.dark-mode body {
+  background: var(--auth-bg);
+  background-attachment: fixed;
+}
+
+/* FIX 2: Timer Card Colors & Shadow */
+:root.dark-mode #mainCont, #addingTask{
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); 
+    
+    
+}
+
+/* FIX 3: Button & Input Visibility Adjustments */
+:root.dark-mode input, .radio-inputs {
+    background: var(--surface-alt);
+    border-color: var(--border-subtle);
+    color:var(--text-muted);
+}
+
+:root.dark-mode input:focus {
+    background: var(--surface);
+    border-color: var(--accent-teal);
+}
+
+:root.dark-mode .BtnAdd  {
+    color: var(--accent-teal);
+    border-color: var(--border-subtle);
+    background: rgba(255,255,255,0.03); 
+}
+
+:root.dark-mode .subBtn  {
+    color: var(--accent-teal);
+    border-color: var(--border-subtle);
+    background: rgba(255,255,255,0.03); 
+}
+
+:root.dark-mode h1{
+  color: white;
+}
+
+:root.dark-mode #takeBreak:hover {
+    background: var(--accent-teal-soft);
+    border-color: var(--accent-teal);
+}
+
+/* HEADER LAYOUT UTILITIES & COLOR OVERRIDES */
 .calendar_topbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding: 8px 12px;
-
-  background: white;
-  backdrop-filter: blur(10px);
-
-  border-bottom: 1px solid var(--border-subtle);
-  opacity: 1;
+    justify-content: space-between; 
+    
+    /* OVERRIDE: Match sister page light navbar */
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
 }
 
-.brand_and_nav {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+/* OVERRIDE: Match sister page dark navbar */
+:root.dark-mode .calendar_topbar {
+    background-color: rgba(15, 23, 42, 0.96);
+    border-bottom-color: #111827;
 }
 
-.brand-btn,
-.calendar_brand {
-  font-weight: 800;
-  font-size: 18px;
-  padding: 6px 8px;
-
-  border: 0;
-  background: transparent;
-  color: var(--text-main);
-
-  border-radius: 8px;
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
-.brand-btn:hover,
-.calendar_brand:hover {
-  background: var(--accent-soft);
+.header-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
 }
 
-
-
-/* ============================================
-   6. GLOBAL NAVIGATION DRAWER
-   ============================================ */
-/* ---- Global Navbar ---- */
-.site-nav[hidden] { display: none; }
-
-.site-nav {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
+.header-link:hover {
+    color: var(--accent);
 }
 
-.nav-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(15,23,42,0.30);
-  opacity: 0;
-  transition: opacity .18s ease;
+/* Dark Mode Toggle Specifics */
+.btn-darkmode {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0;
+    height: 40px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background 0.2s;
 }
 
-.site-nav.open .nav-backdrop {
-  opacity: 1;
+.btn-darkmode:hover {
+    color: var(--text-main);
 }
 
-.nav-drawer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: min(320px, 92vw);
-
-  background: var(--surface);
-  border-right: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-soft);
-
-  display: grid;
-  grid-template-rows: auto 1fr;
-
-  transform: translateX(-16px);
-  opacity: 1;
-  background: white;
-  transition: transform .18s ease, opacity .18s ease;
+.darkmode-icon-img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 1px; 
 }
 
-.site-nav.open .nav-drawer {
-  transform: translateX(0);
-  opacity: 1;
+.dark-mode .darkmode-icon-img {
+  filter: invert(100%);
 }
 
-.nav-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-subtle);
-
-  background: var(--surface-alt);
-}
-
-.nav-head h3 {
-  margin: 0;
-  color: var(--text-main);
-  font-weight: 800;
-}
-
-.nav-list {
-  list-style: none;
-  margin: 0;
-  padding: 8px;
-  display: grid;
-  gap: 4px;
-  align-content: start;
-}
-
-.nav-list .sep {
-  height: 1px;
-  background: var(--border-subtle);
-  margin: 6px 4px;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  padding: 10px 12px;
+/* Buttons inside form */
+.subBtn{
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
   border-radius: 10px;
-  text-decoration: none;
-
-  color: var(--text-main);
-  border: 1px solid transparent;
+  padding: 10px 16px;
+  margin-right: 8px;
+  transition: background-color .2s ease, transform .2s ease;
+  font-family: inherit;
 }
 
-.nav-link .material-symbols-rounded {
-  color: var(--text-muted);
+.subBtn:hover{
+  background: #0ea5e9;
 }
 
-.nav-link:hover {
-  background: var(--accent-soft);
-  border-color: var(--border-subtle);
+.subBtn:active{
+  transform: scale(.97);
 }
-
-.nav-link.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #f9fafb;
-}
-
