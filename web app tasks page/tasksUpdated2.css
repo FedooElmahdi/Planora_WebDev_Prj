@@ -1,0 +1,428 @@
+/* ============================================================
+   TASKS PAGE — Self-Contained with Base Gradient Background
+   ============================================================ */
+
+/* Body + background */
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+               "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 16px;
+  color: #152237;
+  margin: 0;
+  padding: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(220, 234, 254, 0.95) 0%,
+      rgba(220, 234, 254, 0.6) 24%,
+      rgba(232, 239, 254, 0.3) 46%,
+      #f5f7fb 70%,
+      #e9edf7 100%
+    );
+  background-color: #f5f7fb;
+  background-attachment: fixed;
+  animation: gradientWave 18s ease-in-out infinite;
+}
+
+/* Gradient animation */
+@keyframes gradientWave {
+  0% {
+    background-position: 50% 30%;
+    background-size: 100%;
+  }
+  50% {
+    background-position: 52% 35%;
+    background-size: 115%;
+  }
+  100% {
+    background-position: 50% 30%;
+    background-size: 100%;
+  }
+}
+
+/* Main container */
+#mainCont {
+  max-width: 700px;
+  background: #ffffff;
+  margin: 100px auto 40px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Title */
+#mainCont h1 {
+  font-weight: 800;
+  color: #152237;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#taskIcon {
+  width: 34px;
+}
+
+/* ============================================================
+   ADD BUTTON
+   ============================================================ */
+.BtnAdd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background-color .25s ease, transform .2s ease;
+  font-family: inherit;
+}
+
+.BtnAdd .sign {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.BtnAdd .text {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.BtnAdd:hover {
+  background: #0ea5e9;
+}
+
+.BtnAdd:active {
+  transform: scale(.97);
+}
+
+/* ============================================================
+   FORM CARD
+   ============================================================ */
+#addingTask {
+  display: block; /* show by default */
+  margin-top: 18px;
+  background: #eef2ff;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+  font-family: inherit;
+}
+
+label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #6b7280;
+  display: block;
+  font-family: inherit;
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #dcdcdc;
+  background: #ffffff;
+  margin-bottom: 16px;
+  font-family: inherit;
+}
+
+/* Buttons inside form */
+.subBtn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  margin-right: 8px;
+  transition: background-color .2s ease, transform .2s ease;
+  font-family: inherit;
+}
+
+.subBtn:hover {
+  background: #0ea5e9;
+}
+
+.subBtn:active {
+  transform: scale(.97);
+}
+
+/* ============================================================
+   RADIO GROUP
+   ============================================================ */
+.radio-inputs {
+  display: flex;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 16px;
+  font-family: inherit;
+}
+
+.radio-inputs .radio .name {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #152237;
+}
+
+.radio-inputs .radio input:checked + .name {
+  background: rgba(37, 99, 235, 0.15);
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ============================================================
+   CATEGORY LEGEND
+   ============================================================ */
+#key {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#key span {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #152237;
+  border: 1px solid #dcdcdc;
+  font-family: inherit;
+}
+
+#personalKey { background: #f1e9ff; }
+#workKey     { background: #e0f2ff; }
+#otherKey    { background: #fff1e0; }
+
+/* ============================================================
+   TASK LIST ITEMS
+   ============================================================ */
+#list-container li {
+  list-style: none;
+  position: relative;
+  padding: 16px 18px 14px 46px;
+  margin: 14px 0;
+  border-radius: 14px;
+  border: 1px solid #dcdcdc;
+  background: #ffffff;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: background-color .2s ease, opacity .2s ease;
+  font-family: inherit;
+}
+
+/* Checkbox positioning */
+.ui-checkbox {
+  position: absolute;
+  left: 14px;
+  top: 20px;
+}
+
+/* Task text */
+#list-container h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #152237;
+  font-family: inherit;
+}
+
+/* Due date */
+#list-container p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+  font-family: inherit;
+}
+
+/* Delete "x" button */
+#list-container li span {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #6b7280;
+  font-size: 18px;
+  font-family: inherit;
+}
+
+#list-container li span:hover {
+  background: rgba(37, 99, 235, 0.15);
+  color: #2563eb;
+}
+
+/* Completed task style */
+#list-container li.checked h3 {
+  text-decoration: line-through;
+  opacity: .6;
+}
+
+#list-container li.checked {
+  opacity: .6;
+  background: #eef2ff;
+}
+
+/* ============================================
+   5. TOPBAR 
+   ============================================ */
+.calendar_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 8px 12px;
+
+  background: white;
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid var(--border-subtle);
+  opacity: 1;
+}
+
+.brand_and_nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-btn,
+.calendar_brand {
+  font-weight: 800;
+  font-size: 18px;
+  padding: 6px 8px;
+
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+
+  border-radius: 8px;
+}
+
+.brand-btn:hover,
+.calendar_brand:hover {
+  background: var(--accent-soft);
+}
+
+
+
+/* ============================================
+   6. GLOBAL NAVIGATION DRAWER
+   ============================================ */
+/* ---- Global Navbar ---- */
+.site-nav[hidden] { display: none; }
+
+.site-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.nav-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15,23,42,0.30);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+
+.site-nav.open .nav-backdrop {
+  opacity: 1;
+}
+
+.nav-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: min(320px, 92vw);
+
+  background: var(--surface);
+  border-right: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+
+  transform: translateX(-16px);
+  opacity: 1;
+  background: white;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.site-nav.open .nav-drawer {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.nav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+
+  background: var(--surface-alt);
+}
+
+.nav-head h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.nav-list .sep {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 6px 4px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+
+  color: var(--text-main);
+  border: 1px solid transparent;
+}
+
+.nav-link .material-symbols-rounded {
+  color: var(--text-muted);
+}
+
+.nav-link:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-subtle);
+}
+
+.nav-link.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f9fafb;
+}
+
