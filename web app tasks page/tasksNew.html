@@ -5,11 +5,58 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>To Do List</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-        <link href="tasks2.css" rel="stylesheet">
+        <link href="tasksUpdated2.css" rel="stylesheet">
+        <link href="base.css" rel="stylesheet">
 
     </head>
     <body>
+        <header class="calendar_topbar">
+        <div class="brand_and_nav">
+            <button class="icon-btn nav-trigger" id="nav_btn" type="button" aria-label="Open Navigation">
+                
+                <span class="calendar_brand">Planora</span>
+            </button>
+            
+        </div>
+
+       
+        <div class="header-right">
+            <a class="header-link" href="dashboard.html">Dashboard</a>
+            
+            <button class="btn-darkmode" id="darkmode-toggle" type="button" aria-label="Toggle dark mode">
+                <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 0 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+ </header>
+
+    <nav id="site_nav" class="site-nav" aria-label="Site" hidden>
+        <div class="nav-backdrop" data-close></div>
+        <div class="nav-drawer" role="dialog" aria-modal="true" aria-labelledby="nav_title">
+            <div class="nav-head">
+                <h3 id="nav_title">Planora</h3>
+                <button class="icon-btn nav-close" type="button" title="Close" data-close>
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <ul class="nav-list">
+                <li><a href="dashboard.html" class="nav-link"><span class="material-symbols-rounded">home</span>Dashboard</a></li>
+                <li><a href="tasks.html" class="nav-link is-active"><span class="material-symbols-rounded">checklist</span>Tasks</a></li>
+                <li><a href="calendar.html" class="nav-link"><span class="material-symbols-rounded">calendar_month</span>Calender</a></li>
+                <li><a href="Analytics.html" class="nav-link"><span class="material-symbols-rounded">bar_chart</span>Analytics </a></li>
+                <li><a href="Focus.html" class="nav-link"><span class="material-symbols-rounded">timer</span>Focus</a></li>
+                <li><a href="group.html" class="nav-link"><span class="material-symbols-rounded">group</span>Group</a></li>
+                <li class="sep"></li>
+            </ul>
+        </div>
+    </nav>
+        
+
+  
         <div class="container" id="mainCont">
             <div class="row">
 
@@ -79,6 +126,6 @@
 
     
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-        <script src="tasks2.js"></script>
+        <script src="tasksNew.js"></script>
     </body>
 </html>

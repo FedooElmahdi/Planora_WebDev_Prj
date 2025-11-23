@@ -1,9 +1,12 @@
 /**
  * Focus.js
- * Unified logic for Pomodoro Timer and Analytics.
+ * Unified logic for Pomodoro Timer, Analytics, and Navigation.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // [NEW] Initialize Navigation
+    initNavigation();
+
     if (document.getElementById('timer')) {
         initTimerPage();
     } else if (document.getElementById('weeklyChart')) {
@@ -11,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// [PART A: TIMER PAGE LOGIC - Kept exactly as original]
+// [PART A: TIMER PAGE LOGIC]
 function initTimerPage() {
     const timerDisplay = document.getElementById('timer');
     const timerEdit = document.getElementById('timerEdit');
@@ -375,7 +378,6 @@ function initAnalyticsPage() {
         });
     }
 
-    // [PART B.2: Line Chart Logic]
     function renderDailyLineChart(stats) {
         if(!dailyLineChartCanvas) return;
         const ctx = dailyLineChartCanvas.getContext('2d');
@@ -423,7 +425,7 @@ function initAnalyticsPage() {
                         beginAtZero: true,
                         grid: { color: colorGrid, borderDash: [5, 5] },
                         title: { display: true, text: 'Sessions' },
-                        ticks: { stepSize: 1, precision: 0 } // No decimal steps for session counts
+                        ticks: { stepSize: 1, precision: 0 } 
                     },
                     x: {
                         grid: { display: false },
@@ -434,3 +436,64 @@ function initAnalyticsPage() {
         });
     }
 }
+
+// [PART C: NAVIGATION LOGIC]
+function initNavigation() {
+    const nav = document.getElementById('site_nav');
+    const navBtn = document.getElementById('nav_btn');
+    const closeElements = document.querySelectorAll('[data-close]');
+
+    if (!nav || !navBtn) return;
+
+    // Open Nav
+    navBtn.addEventListener('click', () => {
+        nav.hidden = false;
+        setTimeout(() => nav.classList.add('open'), 10);
+    });
+
+    // Close Nav
+    closeElements.forEach(el => {
+        el.addEventListener('click', () => {
+            nav.classList.remove('open');
+            setTimeout(() => {
+                nav.hidden = true;
+            }, 300); // Matches CSS transition
+        });
+    });
+}
+// [PART D: THEME LOGIC]
+function initTheme() {
+    const root = document.documentElement;
+    const THEME_KEY = "planora-theme";
+    const toggleBtn = document.getElementById("darkmode-toggle");
+
+    // 1. Check Local Storage on load
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "dark") {
+        root.classList.add("dark-mode");
+    }
+
+    if (!toggleBtn) return;
+
+    // 2. Toggle on click
+    toggleBtn.addEventListener("click", () => {
+        const isDark = root.classList.toggle("dark-mode");
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        
+        // Optional: Animate the icon slightly
+        toggleBtn.style.transform = 'scale(0.9)';
+        setTimeout(() => toggleBtn.style.transform = 'scale(1)', 150);
+    });
+}
+
+// === UPDATE THE DOMContentLoaded LISTENER ===
+document.addEventListener('DOMContentLoaded', () => {
+    initNavigation(); // Existing
+    initTheme();      // <--- NEW: Add this line
+
+    if (document.getElementById('timer')) {
+        initTimerPage();
+    } else if (document.getElementById('weeklyChart')) {
+        initAnalyticsPage();
+    }
+});

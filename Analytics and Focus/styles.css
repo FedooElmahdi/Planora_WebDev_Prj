@@ -36,6 +36,7 @@ h1 {
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(12px);
     margin-bottom: 24px;
+    border-radius: 24px;
 }
 
 .timer-container {
@@ -64,7 +65,6 @@ h1 {
     transition: color 0.3s ease, transform 0.3s ease;
     letter-spacing: -2px;
 }
-
 
 /* SVG Ring Styles */
 .progress-ring-background {
@@ -334,11 +334,10 @@ button {
     color: var(--text-main);
 }
 
-/* This class now represents the Session Count (Big Number) */
 .day-minutes {
-    color: var(--accent-purple); /* Changed to purple to match session theme */
-    font-weight: 800; /* Bolder */
-    font-size: 1.4rem; /* Larger */
+    color: var(--accent-purple);
+    font-weight: 800;
+    font-size: 1.4rem;
     margin-top: 4px;
 }
 
@@ -378,4 +377,136 @@ button {
     background-color: var(--accent-teal);
     color: white;
     width: 100%;
+}
+/* ============================================
+   8. DARK MODE & HEADER EXTENSIONS
+   ============================================ */
+
+/* DARK MODE VARIABLES */
+:root.dark-mode {
+  --bg-base: #050816;
+  --bg-spot: #1e293b;
+  --surface: #0b1020;
+  --surface-alt: #111827;
+  --border-subtle: #1f2937;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  
+  /* Brightened Accents for Dark Backgrounds */
+  --accent: #60a5fa;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --accent-teal: #38bdf8; 
+  --accent-teal-soft: rgba(56, 189, 248, 0.15);
+  --accent-purple: #a855f7;
+  --accent-purple-soft: rgba(168, 85, 247, 0.18);
+  --accent-green: #22c55e;
+  --accent-green-soft: rgba(34, 197, 94, 0.18);
+  --scrollbar: #374151;
+
+  /* Sister Page Gradient Definition */
+  --auth-bg: radial-gradient(
+      circle at 50% 30%,
+      #0a0f1f 0%,
+      #0e1629 40%,
+      #0b1020 70%,
+      #050816 100%
+    );
+}
+
+/* FIX 1: Override base.css body background using the sister page gradient */
+:root.dark-mode body {
+  background: var(--auth-bg);
+  background-attachment: fixed;
+}
+
+/* FIX 2: Timer Card Colors & Shadow */
+:root.dark-mode .timer-card {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); 
+}
+
+/* FIX 3: Button & Input Visibility Adjustments */
+:root.dark-mode input {
+    background: var(--surface-alt);
+    border-color: var(--border-subtle);
+}
+
+:root.dark-mode input:focus {
+    background: var(--surface);
+    border-color: var(--accent-teal);
+}
+
+:root.dark-mode #takeBreak {
+    color: var(--accent-teal);
+    border-color: var(--border-subtle);
+    background: rgba(255,255,255,0.03); 
+}
+
+:root.dark-mode #takeBreak:hover {
+    background: var(--accent-teal-soft);
+    border-color: var(--accent-teal);
+}
+
+/* HEADER LAYOUT UTILITIES & COLOR OVERRIDES */
+.calendar_topbar {
+    justify-content: space-between; 
+    
+    /* OVERRIDE: Match sister page light navbar */
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+}
+
+/* OVERRIDE: Match sister page dark navbar */
+:root.dark-mode .calendar_topbar {
+    background-color: rgba(15, 23, 42, 0.96);
+    border-bottom-color: #111827;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.header-link:hover {
+    color: var(--accent);
+}
+
+/* Dark Mode Toggle Specifics */
+.btn-darkmode {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0;
+    height: 40px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background 0.2s;
+}
+
+.btn-darkmode:hover {
+    color: var(--text-main);
+}
+
+.darkmode-icon-img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 1px; 
+}
+
+.dark-mode .darkmode-icon-img {
+  filter: invert(100%);
 }

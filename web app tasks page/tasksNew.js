@@ -70,20 +70,33 @@ function addTask()
         li.appendChild(dDate);
      
         let selectedRadio = document.querySelector('input[name="radio"]:checked');
+        /*
         if(selectedRadio.value == "Personal")
         {
-            li.style.backgroundColor = "#89A8B2";
+            //li.style.backgroundColor = "#89A8B2";
+            li.style.backgroundColor = "var(--accent-purple-soft)";
 
         }
         else if(selectedRadio.value == "Work")
         {
-            li.style.backgroundColor = "#B3C8CF";
+            //li.style.backgroundColor = "#B3C8CF";
+            li.style.backgroundColor = "var(--accent-blue-soft)";
         }
-
         else
         {
-            li.style.backgroundColor = "#F1F0E8";
+            //li.style.backgroundColor = "#F1F0E8";
+            li.style.backgroundColor = "var(--accent-orange-soft)";
+        }*/
+        if(selectedRadio.value == "Personal") {
+            li.style.backgroundColor = "#f1e9ff"; // purple soft
+        }            
+        else if(selectedRadio.value == "Work") {
+            li.style.backgroundColor = "#e0f2ff"; // blue soft
+        } 
+        else {
+            li.style.backgroundColor = "#fff1e0"; // orange soft
         }
+
 
  
         listContainer.appendChild(li); 
@@ -92,6 +105,10 @@ function addTask()
     }
      
     saveData()
+    taskName.value = "";
+    dueDate.value = "";
+    taskForm.style.display = "none";
+
 }
 
 subBtn.addEventListener('click', addTask);
@@ -120,5 +137,60 @@ function showTask(){
 }
 
 showTask();
+
+// [PART C: NAVIGATION LOGIC]
+function initNavigation() {
+    const nav = document.getElementById('site_nav');
+    const navBtn = document.getElementById('nav_btn');
+    const closeElements = document.querySelectorAll('[data-close]');
+
+    if (!nav || !navBtn) return;
+
+    // Open Nav
+    navBtn.addEventListener('click', () => {
+        nav.hidden = false;
+        setTimeout(() => nav.classList.add('open'), 10);
+    });
+
+    // Close Nav
+    closeElements.forEach(el => {
+        el.addEventListener('click', () => {
+            nav.classList.remove('open');
+            setTimeout(() => {
+                nav.hidden = true;
+            }, 300); // Matches CSS transition
+        });
+    });
+}
+// [PART D: THEME LOGIC]
+function initTheme() {
+    const root = document.documentElement;
+    const THEME_KEY = "planora-theme";
+    const toggleBtn = document.getElementById("darkmode-toggle");
+
+    // 1. Check Local Storage on load
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === "dark") {
+        root.classList.add("dark-mode");
+    }
+
+    if (!toggleBtn) return;
+
+    // 2. Toggle on click
+    toggleBtn.addEventListener("click", () => {
+        const isDark = root.classList.toggle("dark-mode");
+        localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        
+        // Optional: Animate the icon slightly
+        toggleBtn.style.transform = 'scale(0.9)';
+        setTimeout(() => toggleBtn.style.transform = 'scale(1)', 150);
+    });
+}
+
+// === UPDATE THE DOMContentLoaded LISTENER ===
+document.addEventListener('DOMContentLoaded', () => {
+    initNavigation(); // Existing
+    initTheme();      // <--- NEW: Add this line
+})
 
 
