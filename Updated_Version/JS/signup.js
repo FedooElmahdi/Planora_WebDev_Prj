@@ -1,0 +1,28 @@
+// Signup form validation
+const signupForm = document.getElementById("signupForm");
+if (signupForm) {
+  signupForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Basic validation
+    if (!name || !email.includes("@") || password.length < 4) {
+      alert(
+        "⚠️ Please fill all fields correctly. Password must be at least 4 characters."
+      );
+      return;
+    }
+    if (password !== confirmPassword) {
+      alert("⚠️ Passwords do not match.");
+      return;
+    }
+
+    // Success feedback (replace with actual signup logic)
+    alert(`Welcome, ${name}! Your account has been created.`);
+    signupForm.reset();
+  });
+}
