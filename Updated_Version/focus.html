@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Focus Timer</title>
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="../CSS/base.css">
+    <link rel="stylesheet" href="../CSS/focus.css">
+</head>
+
+<body data-page="focus">
+
+<header class="calendar_topbar">
+    <div class="brand_and_nav">
+        <button class="calendar_brand brand-btn" id="brand_menu" type="button"
+            aria-haspopup="dialog" aria-expanded="false" aria-controls="site_nav">
+            Planora
+        </button>
+    </div>
+
+    <div class="header-right">
+        <a class="header-link" href="dashboard.html">Dashboard</a>
+
+        <button class="btn-darkmode nav-link p-0 d-flex align-items-center justify-content-center"
+            id="darkmode-toggle" type="button">
+            <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="25"
+                fill="currentColor" viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 0111.21 3a7 7 0 100 14 9 9 0 009.79-4.21z"/>
+            </svg>
+        </button>
+    </div>
+</header>
+
+
+<nav id="site_nav" class="site-nav" aria-label="Site" hidden>
+  <div class="nav-backdrop" data-close></div>
+
+  <div class="nav-drawer" role="dialog" aria-modal="true" aria-labelledby="nav_title">
+    <div class="nav-head">
+      <h3 id="nav_title">Planora</h3>
+      <button class="icon-btn nav-close" type="button" title="Close" data-close>
+        <span class="material-symbols-rounded">close</span>
+      </button>
+    </div>
+
+    <ul class="nav-list">
+      <li><a href="dashboard.html" class="nav-link" data-href="dashboard.html">
+          <span class="material-symbols-rounded">home</span> Dashboard
+        </a></li>
+      <li><a href="tasks.html" class="nav-link" data-href="tasks.html">
+          <span class="material-symbols-rounded">checklist</span> Tasks
+        </a></li>
+      <li><a href="calendar.html" class="nav-link" data-href="calendar.html">
+          <span class="material-symbols-rounded">calendar_month</span> Calendar
+        </a></li>
+      <li><a href="analytics.html" class="nav-link" data-href="analytics.html">
+          <span class="material-symbols-rounded">bar_chart</span> Analytics
+        </a></li>
+      <li><a href="focus.html" class="nav-link is-active" data-href="focus.html">
+          <span class="material-symbols-rounded">timer</span> Focus
+        </a></li>
+      <li><a href="group.html" class="nav-link" data-href="group.html">
+          <span class="material-symbols-rounded">group</span> Group
+        </a></li>
+    </ul>
+  </div>
+</nav>
+
+
+    <div class="page-container">
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h1>Pomodoro Focus Timer</h1>
+            <p class="subtitle">Stay focused, be productive</p>
+        </div>
+
+        <div class="card timer-card">
+            <div class="session-input">
+                <input type="text" id="sessionName" placeholder="What are you working on?">
+            </div>
+
+            <div class="timer-container">
+                <svg class="progress-ring" width="300" height="300">
+                    <circle class="progress-ring-background" stroke-width="10" fill="transparent" r="130" cx="150"
+                        cy="150" />
+                    <circle class="progress-ring-circle" stroke-width="10" fill="transparent" r="130" cx="150" cy="150"
+                        stroke-dasharray="816.8" stroke-dashoffset="0" />
+                </svg>
+                <div class="timer-wrapper">
+                    <div class="timer" id="timer">25:00</div>
+
+                    <div class="timer-edit" id="timerEdit" style="display: none;">
+                        <div class="edit-mode-selector">
+                            <button class="mode-btn active" data-mode="focus">Focus</button>
+                            <button class="mode-btn" data-mode="break">Break</button>
+                        </div>
+                        <div class="time-inputs">
+                            <input type="number" id="minutesInput" min="1" max="60" value="25">
+                            <span>:</span>
+                            <input type="number" id="secondsInput" min="0" max="59" value="0">
+                        </div>
+                        <div class="edit-buttons">
+                            <button id="saveTime">Save</button>
+                            <button id="cancelTime">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="startFocus">Start Focus</button>
+                <button id="takeBreak">Take Break</button>
+                <button id="pauseTimer" style="display: none;">Pause</button>
+            </div>
+        </div>
+
+        <div class="card stats">
+            <h2>Session Stats</h2>
+            <p>Sessions Completed: <span id="sessionCount">0</span></p>
+            <p>Current Session: <span id="currentSession">None</span></p>
+
+            <div class="session-list" id="sessionList">
+            </div>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="analytics.html"
+                    style="color: var(--accent-teal); text-decoration: none; font-size: 0.9rem; font-weight: 600;">View
+                    Analytics →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Great Job!</h2>
+            <p id="modalMessage">Your focus session is complete.</p>
+            <button id="modalButton">Continue</button>
+        </div>
+    </div>
+
+    <script src="../JS/script.js"></script>
+    <script src="../JS/focus.js"></script>
+</body>
+
+</html>
