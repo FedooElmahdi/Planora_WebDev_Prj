@@ -82,14 +82,13 @@ loadDashboardData();
   }
 
   const STORAGE_KEY = "planora.events.v1";
-const COLORS = [
-  "#2563eb", // blue
-  "#0ea5e9", // teal
-  "#22c55e", // green
-  "#fb923c", // orange
-  "#ec4899", // pink
-  "#8b5cf6"  // purple
-];
+  const COLORS = {
+  "Personal": "#f1e9ff",
+  "Work":     "#e0f2ff",
+  "Other":    "#fff1e0"
+};
+
+
 
   let view = "month";
   let cursor = startOfDay(new Date());
@@ -394,23 +393,9 @@ const COLORS = [
   }
 
   function makeColorSwatches() {
-    const colorRow = document.getElementById("colorRow");
-    const fColor = document.getElementById("color");
-    colorRow.innerHTML = "";
-    COLORS.forEach(function (col, idx) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "swatch";
-      btn.style.background = col;
-      btn.addEventListener("click", function () {
-        fColor.value = col;
-        Array.from(colorRow.children).forEach(function (sw) { sw.classList.remove("is-active"); });
-        btn.classList.add("is-active");
-      });
-      colorRow.appendChild(btn);
-      if (idx === 0) { btn.classList.add("is-active"); fColor.value = col; }
-    });
-  }
+  document.getElementById("colorRow").innerHTML = ""; // remove swatches
+}
+
 
   function wireDialog() {
     const dlg = document.getElementById("dlg");
@@ -424,7 +409,8 @@ const COLORS = [
     const fDate = document.getElementById("date");
     const fStart = document.getElementById("start");
     const fEnd = document.getElementById("end");
-    const fColor = document.getElementById("color");
+    const fCategory = document.getElementById("category");
+
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -434,14 +420,16 @@ const COLORS = [
      DATA - AI generated
      ========================= */
       const data = {
-        id:    fId.value || null,
-        title: (fTitle.value || "").trim(),
-        type:  fType.value,
-        date:  fDate.value,
-        start: fStart.value || null,
-        end:   fEnd.value   || null,
-        color: fColor.value || COLORS[0]
-      };
+  id:       fId.value || null,
+  title:    fTitle.value.trim(),
+  type:     fType.value,
+  date:     fDate.value,
+  start:    fStart.value || null,
+  end:      fEnd.value   || null,
+  category: fCategory.value,
+  color:    COLORS[fCategory.value]
+};
+
 
       if (!data.title || !data.date) { alert("Please enter a title and date."); return; }
       if (data.start && data.end && data.end < data.start) { alert("End time must be after start."); return; }
@@ -483,8 +471,10 @@ const COLORS = [
     const fDate = document.getElementById("date");
     const fStart = document.getElementById("start");
     const fEnd = document.getElementById("end");
-    const fColor = document.getElementById("color");
     const colorRow = document.getElementById("colorRow");
+    const fCategory = document.getElementById("category");
+    
+
 
     dlgTitle.textContent = "Add Item";
     deleteBtn.hidden = true;
@@ -495,11 +485,7 @@ const COLORS = [
     fDate.value = dateISO || "";
     fStart.value = startTime || "";
     fEnd.value = endTime || "";
-    if (!fColor.value) fColor.value = COLORS[0];
-
-    Array.from(colorRow.children).forEach(function (sw) {
-      sw.classList.toggle("is-active", sw.style.background === fColor.value);
-    });
+    if (!fCategory.value) fCategory.value = "Personal";
 
     dlg.showModal();
     setTimeout(function () { fTitle.focus(); }, 0);
@@ -516,8 +502,7 @@ const COLORS = [
     const fDate = document.getElementById("date");
     const fStart = document.getElementById("start");
     const fEnd = document.getElementById("end");
-    const fColor = document.getElementById("color");
-    const colorRow = document.getElementById("colorRow");
+    const fCategory = document.getElementById("category");  // <-- FIXED
 
     const ev = events.find(function (x) { return x.id === id; });
     if (!ev) return;
@@ -531,13 +516,10 @@ const COLORS = [
     fDate.value  = ev.date;
     fStart.value = ev.start || "";
     fEnd.value   = ev.end   || "";
-    fColor.value = ev.color || COLORS[0];
-
-    Array.from(colorRow.children).forEach(function (sw) {
-      sw.classList.toggle("is-active", sw.style.background === fColor.value);
-    });
+    fCategory.value = ev.category;   // <-- FIXED
 
     dlg.showModal();
     setTimeout(function () { fTitle.focus(); }, 0);
-  }
+}
+
 });
