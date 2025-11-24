@@ -1,1 +1,580 @@
+/* ==========================================================================
+   DASHBOARD & CALENDAR PAGE STYLES ONLY
+   ========================================================================== */
+
+/* ============================================
+   CALENDAR — PAGE LAYOUT
+   ============================================ */
+
+.cal {
+  max-width: 960px;
+  margin: 80px auto 48px;
+  padding: 0 12px;
+}
+
+.calendar_header {
+  text-align: center;
+  font-weight: 800;
+  margin: 20px 0 16px;
+  font-size: 1.8rem;
+  color: var(--text-main);
+}
+
+.calendar-body {
+  display: grid;
+  gap: 8px;
+}
+
+.calendar-weekdays,
+.calendar-dates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.calendar-weekdays li {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.calendar-dates li {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 84px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  transition: background-color .15s ease;
+}
+
+.calendar-dates li:hover {
+  background: var(--accent-soft);
+}
+
+.calendar-dates li.is-outside {
+  color: #a3afc6;
+  background: #edf1fb;
+}
+
+.calendar-dates li.is-today {
+  border: 2px solid var(--accent);
+}
+
+.calendar-dates li.is-selected {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+
+/* Proper spacing & alignment for dark mode button */
+.calendar_nav_right {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* space between Month, Week, and the icon */
+}
+
+#darkmode-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  padding: 0;
+}
+
+
+/* Small chips */
+.event-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+}
+
+.event-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.date-label {
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ============================================
+   CALENDAR — WEEK VIEW
+   ============================================ */
+
+.week-body {
+  display: grid;
+  gap: 8px;
+}
+
+.week-head {
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  gap: 6px;
+}
+
+.week-head .week-day {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+
+  padding: 8px;
+  text-align: center;
+
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: 60px repeat(7, 1fr);
+  gap: 6px;
+  min-height: 720px;
+}
+
+.time-col {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  position: relative;
+}
+
+.time-col .time-cell {
+  height: 48px;
+  border-bottom: 1px dashed #e5e9f4;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.day-col {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+
+  background-image: linear-gradient(to bottom, transparent 47px, #edf0fb 48px);
+  background-size: 100% 48px;
+
+  cursor: pointer;
+}
+
+.day-col.is-today {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.event-block {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+
+  padding: 6px 8px;
+  border-radius: 10px;
+
+  background: var(--surface-alt);
+  border: 1px solid #ced7fb;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.event-block .time {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+
+/* ============================================
+   CALENDAR — ADD EVENT DIALOG
+   ============================================ */
+
+#dlg {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.calendar_dlg {
+  padding: 16px;
+  width: min(520px, 92vw);
+  display: grid;
+  gap: 12px;
+}
+
+.dlg_form {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.calendar_dlg label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.calendar_dlg input,
+.calendar_dlg select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d4ddf5;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.etime {
+  display: flex;
+  gap: 8px;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.colors .swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #d4ddf5;
+  cursor: pointer;
+}
+
+.colors .swatch.is-active {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+
+/* ============================================
+   DASHBOARD — STYLES
+   ============================================ */
+
+.welcome-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 4px rgba(15,23,42,0.06);
+}
+
+.welcome-card h2 {
+  margin: 0 0 6px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.welcome-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Dashboard Cards Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 8px 0;
+}
+
+/* Widget Card */
+.widget {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 16px 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;         
+  text-align: left;
+
+  cursor: pointer;
+  min-width: 0;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+
+.widget:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15,23,42,0.10);
+  border-color: rgba(37,99,235,0.35);
+}
+
+.widget-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.widget-icon {
+  font-size: 18px;
+}
+
+.widget-main h4 {
+  margin: 2px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;       
+}
+
+.widget-main p {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5563;       
+}
+
+.widget-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13px;
+  margin-top: 4px;
+  color: #0f172a;       
+}
+
+.widget-count {
+  font-weight: 600;
+}
+
+.widget-link {
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+/* Widget theme colors */
+.widget--tasks .widget-pill { background: var(--accent-blue-soft); color: var(--accent-blue); }
+.widget--calendar .widget-pill { background: var(--accent-teal-soft); color: var(--accent-teal); }
+.widget--analytics .widget-pill { background: var(--accent-purple-soft); color: var(--accent-purple); }
+.widget--focus .widget-pill { background: var(--accent-orange-soft); color: var(--accent-orange); }
+.widget--group .widget-pill { background: var(--accent-green-soft); color: var(--accent-green); }
+
+/* =====================================================
+   DARK MODE OVERRIDES — NO BLACK FONTS ANYWHERE
+   ===================================================== */
+
+/* Base */
+:root.dark-mode body,
+:root.dark-mode,
+:root.dark-mode * {
+  color: #f3f4f6 !important;       /* Main text (light gray-white) */
+}
+
+/* Page background */
+:root.dark-mode body {
+  background: #0d1117 !important;
+}
+
+/* Muted text */
+:root.dark-mode .text-muted,
+:root.dark-mode .calendar-weekdays li,
+:root.dark-mode .widget-main p,
+:root.dark-mode .widget-meta,
+:root.dark-mode .welcome-card p,
+:root.dark-mode .time-col .time-cell,
+:root.dark-mode .availability-subtitle {
+  color: #9ca3af !important;
+}
+
+/* EXTRA muted */
+:root.dark-mode .extra-muted,
+:root.dark-mode .calendar-dates li.is-outside {
+  color: #6b7280 !important;
+}
+
+/* Topbar */
+:root.dark-mode .calendar_topbar {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+  border-bottom: 1px solid #2d3646 !important;
+}
+
+/* Buttons in topbar */
+:root.dark-mode .calendar_nav_left button,
+:root.dark-mode .calendar_nav_right button {
+  color: #f3f4f6 !important;
+  background: transparent !important;
+}
+
+/* Dark-mode Button */
+:root.dark-mode #darkmode-toggle svg {
+  fill: #f3f4f6 !important;
+}
+
+/* Sidebar */
+:root.dark-mode .site-nav .nav-drawer {
+  background: #111827 !important;
+  color: #f3f4f6 !important;
+}
+
+:root.dark-mode .nav-list .nav-link {
+  color: #f3f4f6 !important;
+}
+
+:root.dark-mode .nav-list .nav-link:hover {
+  background: #1f2937 !important;
+  color: #ffffff !important;
+}
+
+/* Dashboard widgets */
+:root.dark-mode .widget {
+  background: #1a2332 !important;
+  border-color: #2d3646 !important;
+  color: #f3f4f6 !important;
+}
+
+:root.dark-mode .widget:hover {
+  background: #1f2937 !important;
+}
+
+/* Widget titles */
+:root.dark-mode .widget-main h4 {
+  color: #f3f4f6 !important;
+}
+
+/* Welcome card */
+:root.dark-mode .welcome-card {
+  background: #1a2332 !important;
+  border-color: #2d3646 !important;
+  color: #f3f4f6 !important;
+}
+
+/* Calendar Day Cells */
+:root.dark-mode .calendar-dates li,
+:root.dark-mode .week-day,
+:root.dark-mode .day-col,
+:root.dark-mode .time-col {
+  background: #1a2332 !important;
+  border-color: #2d3646 !important;
+  color: #f3f4f6 !important;
+}
+
+:root.dark-mode .calendar-dates li:hover {
+  background: #1f2937 !important;
+}
+
+/* Date numbers */
+:root.dark-mode .date-label {
+  color: #f3f4f6 !important;
+}
+
+/* Event chips */
+:root.dark-mode .event-chip {
+  background: #1f2937 !important;
+  border-color: #2d3646 !important;
+  color: #f3f4f6 !important;
+}
+
+/* Week view event blocks */
+:root.dark-mode .event-block {
+  color: #ffffff !important;
+  opacity: 0.65 !important;
+}
+
+/* Dialog */
+:root.dark-mode #dlg {
+  background: #1a2332 !important;
+  color: #f3f4f6 !important;
+  border: 1px solid #2d3646 !important;
+}
+
+/* Dialog inputs */
+:root.dark-mode .calendar_dlg input,
+:root.dark-mode .calendar_dlg select,
+:root.dark-mode .calendar_dlg textarea {
+  background: #111827 !important;
+  border-color: #2d3646 !important;
+  color: #f3f4f6 !important;
+}
+
+/* Buttons inside dialog */
+:root.dark-mode .calendar_dlg button {
+  color: #f3f4f6 !important;
+}
+
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+
+  .calendar_header {
+    font-size: 1.5rem;
+    margin: 16px 0 12px;
+  }
+
+  .dlg_form {
+    grid-template-columns: 1fr;
+  }
+
+  .week-head {
+    grid-template-columns: 44px repeat(7, minmax(90px, 1fr));
+    overflow-x: auto;
+  }
+
+  .week-grid {
+    grid-template-columns: 44px repeat(7, minmax(90px, 1fr));
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .calendar-dates li {
+    padding: 6px;
+    min-height: 70px;
+  }
+
+  .event-chip {
+    font-size: 11px;
+    padding: 3px 4px;
+  }
+}
+
 
