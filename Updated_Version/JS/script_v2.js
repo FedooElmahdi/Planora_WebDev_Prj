@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function() {
        ========================= */
     if (page === "dashboard") {
         setupDashboard();
-        return; // Skip calendar logic on dashboard
+        return; 
     }
 
     /* =========================
@@ -21,7 +21,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const monthViewEl = document.getElementById("monthView");
     const weekViewEl = document.getElementById("weekView");
 
-    // If required elements are missing, this is not the calendar page
     if (!periodEl || !monthViewEl || !weekViewEl) {
         return;
     }
@@ -102,56 +101,62 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     /* =========================
-       DASHBOARD SETUP
-       ========================= */
-    function setupDashboard() {
-        // Make dashboard widgets clickable
-        const widgets = document.querySelectorAll(".widget[data-href]");
-        widgets.forEach(function(w) {
-            w.addEventListener("click", function() {
-                const href = w.getAttribute("data-href");
-                if (href) window.location.href = href;
-            });
+   DASHBOARD SETUP
+   ========================= */
+function setupDashboard() {
+    // Make widgets clickable
+    const widgets = document.querySelectorAll(".widget[data-href]");
+    widgets.forEach(function(w) {
+        w.addEventListener("click", function() {
+            const href = w.getAttribute("data-href");
+            if (href) window.location.href = href;
         });
+    });
 
-        // Load counts from shared localStorage key
-        function loadDashboardData() {
-            const raw = localStorage.getItem("planora.events.v1");
-            let events = [];
+    // BACKEND DASHBOARD LOADER
+    async function loadDashboardDataFromBackend() {
+        try {
+            const response = await fetch("/planora/dashboard-data");
+            const data = await response.json();
 
-            try {
-                events = JSON.parse(raw) || [];
-            } catch (e) {
-                events = [];
+            // NAME
+            const welcome = document.getElementById("welcomeUser");
+            if (welcome) {
+                welcome.textContent = "Welcome back, " + data.name + "!";
             }
 
-            const tasks = events.filter(function(e) {
-                return e.type === "task";
-            });
-
-            const calendarEvents = events.filter(function(e) {
-                return e.type === "event";
-            });
-
-            const todayISO = new Date().toISOString().split("T")[0];
-
-            const todaysEvents = calendarEvents.filter(function(e) {
-                return e.date === todayISO;
-            });
-
+            // TASKS
             const tasksEl = document.querySelector(".widget--tasks .widget-count");
-            const calEl = document.querySelector(".widget--calendar .widget-count");
-
             if (tasksEl) {
-                tasksEl.textContent = tasks.length + " tasks";
+                tasksEl.textContent = data.tasks + " tasks";
             }
-            if (calEl) {
-                calEl.textContent = todaysEvents.length + " events";
-            }
-        }
 
-        loadDashboardData();
+            // EVENTS
+            const calEl = document.querySelector(".widget--calendar .widget-count");
+            if (calEl) {
+                calEl.textContent = data.events + " events";
+            }
+
+            // ANALYTICS
+            const analyticsEl = document.querySelector(".widget--analytics .widget-count");
+            if (analyticsEl) {
+                analyticsEl.textContent = data.weekly + " sessions";
+            }
+
+            // GROUP MEMBERS
+            const groupEl = document.querySelector(".widget--group .widget-count");
+            if (groupEl) {
+                groupEl.textContent = data.members + " members";
+            }
+
+        } catch (err) {
+            console.error("Dashboard load error:", err);
+        }
     }
+
+    // CALL BACKEND
+    loadDashboardDataFromBackend();
+}
 
     /* =========================
        CALENDAR UTILITIES
