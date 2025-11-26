@@ -394,148 +394,143 @@
 .widget--group .widget-pill { background: var(--accent-green-soft); color: var(--accent-green); }
 
 /* =====================================================
-   DARK MODE OVERRIDES — NO BLACK FONTS ANYWHERE
+   DARK MODE — CLEAN 
    ===================================================== */
 
-/* Base */
-:root.dark-mode body,
-:root.dark-mode,
+/* Make ALL text white in dark mode (global) */
 :root.dark-mode * {
-  color: #f3f4f6 !important;       /* Main text (light gray-white) */
+  color: #ffffff !important;
 }
 
-/* Page background */
+/* Dark Mode Variables  */
+:root.dark-mode {
+  --surface: #0b1020;
+  --surface-alt: #111827;
+  --border-subtle: #1f2937;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+}
+
+/* Base text + body background */
 :root.dark-mode body {
-  background: #0d1117 !important;
+  background: #0d1117;
+  color: var(--text-main);
 }
 
 /* Muted text */
-:root.dark-mode .text-muted,
-:root.dark-mode .calendar-weekdays li,
-:root.dark-mode .widget-main p,
-:root.dark-mode .widget-meta,
-:root.dark-mode .welcome-card p,
-:root.dark-mode .time-col .time-cell,
-:root.dark-mode .availability-subtitle {
-  color: #9ca3af !important;
+:root.dark-mode .text-muted {
+  color: var(--text-muted) !important;
 }
 
-/* EXTRA muted */
-:root.dark-mode .extra-muted,
-:root.dark-mode .calendar-dates li.is-outside {
-  color: #6b7280 !important;
-}
-
-/* Topbar */
+/* Topbar  */
 :root.dark-mode .calendar_topbar {
-  background: #111827 !important;
-  color: #f3f4f6 !important;
-  border-bottom: 1px solid #2d3646 !important;
+  background-color: rgba(15, 23, 42, 0.96) !important;
+  color: var(--text-main) !important;
+  border-bottom-color: #111827 !important;
 }
 
-/* Buttons in topbar */
+/* Topbar buttons */
 :root.dark-mode .calendar_nav_left button,
 :root.dark-mode .calendar_nav_right button {
-  color: #f3f4f6 !important;
+  color: var(--text-main) !important;
   background: transparent !important;
 }
 
-/* Dark-mode Button */
-:root.dark-mode #darkmode-toggle svg {
-  fill: #f3f4f6 !important;
-}
 
-/* Sidebar */
-:root.dark-mode .site-nav .nav-drawer {
-  background: #111827 !important;
-  color: #f3f4f6 !important;
-}
-
+/* Sidebar links */
 :root.dark-mode .nav-list .nav-link {
-  color: #f3f4f6 !important;
+  color: var(--text-main) !important;
 }
 
 :root.dark-mode .nav-list .nav-link:hover {
   background: #1f2937 !important;
-  color: #ffffff !important;
+  color: white !important;
 }
 
-/* Dashboard widgets */
-:root.dark-mode .widget {
-  background: #1a2332 !important;
-  border-color: #2d3646 !important;
-  color: #f3f4f6 !important;
+/* Active link styling */
+:root.dark-mode .nav-link.active {
+  background: #3b82f6 !important;
+  color: white !important;
 }
 
-:root.dark-mode .widget:hover {
-  background: #1f2937 !important;
+:root.dark-mode .nav-link.active span.material-symbols-rounded {
+  color: white !important;
 }
 
-/* Widget titles */
-:root.dark-mode .widget-main h4 {
-  color: #f3f4f6 !important;
+/* Sidebar icons */
+:root.dark-mode .nav-list .nav-link span.material-symbols-rounded {
+  color: var(--text-muted) !important;
 }
 
-/* Welcome card */
-:root.dark-mode .welcome-card {
-  background: #1a2332 !important;
-  border-color: #2d3646 !important;
-  color: #f3f4f6 !important;
+
+.site-nav .nav-head h3 {
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
 }
 
-/* Calendar Day Cells */
+/* Widget + card styling (kept safe) */
+:root.dark-mode .welcome-card,
+:root.dark-mode .widget,
 :root.dark-mode .calendar-dates li,
 :root.dark-mode .week-day,
 :root.dark-mode .day-col,
 :root.dark-mode .time-col {
-  background: #1a2332 !important;
-  border-color: #2d3646 !important;
-  color: #f3f4f6 !important;
+  background: var(--surface) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-main) !important;
 }
 
-:root.dark-mode .calendar-dates li:hover {
+/* Hover */
+:root.dark-mode .calendar-dates li:hover,
+:root.dark-mode .widget:hover {
   background: #1f2937 !important;
 }
 
-/* Date numbers */
-:root.dark-mode .date-label {
-  color: #f3f4f6 !important;
-}
-
-/* Event chips */
+/* Event chips + pills keep original color */
 :root.dark-mode .event-chip {
   background: #1f2937 !important;
-  border-color: #2d3646 !important;
-  color: #f3f4f6 !important;
+  border-color: var(--border-subtle) !important;
 }
 
-/* Week view event blocks */
-:root.dark-mode .event-block {
-  color: #ffffff !important;
-  opacity: 0.65 !important;
+:root.dark-mode .widget-pill {
+  color: inherit !important;
 }
 
-/* Dialog */
-:root.dark-mode #dlg {
-  background: #1a2332 !important;
-  color: #f3f4f6 !important;
-  border: 1px solid #2d3646 !important;
+/* Keep text color for colored pills in dark mode */
+:root.dark-mode .widget-pill,
+:root.dark-mode .event-chip,
+:root.dark-mode .widget-label,
+:root.dark-mode .widget-icon {
+  color: inherit !important;
 }
 
-/* Dialog inputs */
-:root.dark-mode .calendar_dlg input,
-:root.dark-mode .calendar_dlg select,
-:root.dark-mode .calendar_dlg textarea {
-  background: #111827 !important;
-  border-color: #2d3646 !important;
-  color: #f3f4f6 !important;
+/* Preserve widget pill colors in dark mode */
+:root.dark-mode .widget--tasks .widget-pill {
+  color: var(--accent-blue) !important;
+}
+:root.dark-mode .widget--calendar .widget-pill {
+  color: var(--accent-teal) !important;
+}
+:root.dark-mode .widget--analytics .widget-pill {
+  color: var(--accent-purple) !important;
+}
+:root.dark-mode .widget--focus .widget-pill {
+  color: var(--accent-orange) !important;
+}
+:root.dark-mode .widget--group .widget-pill {
+  color: var(--accent-green) !important;
 }
 
-/* Buttons inside dialog */
-:root.dark-mode .calendar_dlg button {
-  color: #f3f4f6 !important;
+/* Event chips keep their colored text too */
+:root.dark-mode .event-chip {
+  color: inherit !important;
 }
 
+:root.dark-mode .site-nav .nav-backdrop {
+  background-color: rgba(0, 0, 0, 0.15) !important; /* very light dim */
+  backdrop-filter: blur(0px) !important; /* barely any blur */
+}
 
 
 /* ============================================
