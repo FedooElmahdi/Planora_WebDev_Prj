@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planora | Dashboard</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../CSS/base.css" />
+  <link rel="stylesheet" href="../CSS/styles.css" />
+</head>
+
+<body data-page="dashboard">
+  <!-- Topbar -->
+  <header class="calendar_topbar">
+    <div class="brand_and_nav">
+      <button class="calendar_brand brand-btn" id="brand_menu" type="button" aria-haspopup="dialog"
+        aria-expanded="false" aria-controls="site_nav">
+        Planora
+      </button>
+    </div>
+
+    <h3 class="calendar_header">Dashboard</h3>
+
+    <div class="calendar_nav_right" style="display:flex;align-items:center;">
+      <!-- Dark Mode Toggle -->
+      <button class="btn-darkmode nav-link p-0 d-flex align-items-center justify-content-center" id="darkmode-toggle"
+        type="button" aria-label="Toggle dark mode">
+        <svg class="darkmode-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="25" fill="currentColor"
+          viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 0111.21 3a7 7 0 100 14 9 9 0 009.79-4.21z" />
+        </svg>
+      </button>
+    </div>
+
+  </header>
+
+  <!-- Global navbar (AI generated) -->
+  <nav id="site_nav" class="site-nav" aria-label="Site" hidden>
+    <div class="nav-backdrop" data-close></div>
+
+    <div class="nav-drawer" role="dialog" aria-modal="true" aria-labelledby="nav_title">
+      <div class="nav-head">
+        <h3 id="nav_title">Planora</h3>
+        <button class="icon-btn nav-close" type="button" title="Close" data-close>
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <ul class="nav-list">
+        <li><a href="dashboard.html" class="nav-link" data-href="dashboard.html">
+            <span class="material-symbols-rounded">home</span> Dashboard
+          </a></li>
+        <li><a href="tasks.html" class="nav-link" data-href="tasks.html">
+            <span class="material-symbols-rounded">checklist</span> Tasks
+          </a></li>
+        <li><a href="calendar.html" class="nav-link" data-href="calendar.html">
+            <span class="material-symbols-rounded">calendar_month</span> Calendar
+          </a></li>
+        <li><a href="analytics.html" class="nav-link" data-href="analytics.html">
+            <span class="material-symbols-rounded">bar_chart</span> Analytics
+          </a></li>
+        <li><a href="focus.html" class="nav-link" data-href="focus.html">
+            <span class="material-symbols-rounded">timer</span> Focus
+          </a></li>
+        <li><a href="group.html" class="nav-link" data-href="group.html">
+            <span class="material-symbols-rounded">group</span> Group</a></li>
+        <li class="sep"></li>
+        <li><a href="../LogoutServlet" class="btn btn-danger">Logout</a></li>
+        <li class="sep"></li>
+
+      </ul>
+    </div>
+  </nav>
+
+  <main class="cal">
+    <!-- Welcome message -->
+    <section class="welcome-card">
+      <h2>Welcome back!</h2>
+      <p>Pick a section to jump into.</p>
+    </section>
+
+    <!-- Widgets-->
+    <section class="dashboard-grid one-row">
+      <button class="widget widget--tasks" data-href="tasks.html">
+        <div class="widget-pill">
+          <span class="widget-icon material-symbols-rounded">checklist</span>
+          <span class="widget-label">Tasks</span>
+        </div>
+        <div class="widget-main">
+          <h4>Today’s tasks</h4>
+          <p>Stay on top of your to-dos.</p>
+        </div>
+        <div class="widget-meta">
+          <span class="widget-count">8 tasks</span>
+          <span class="widget-link">Open</span>
+        </div>
+      </button>
+
+      <button class="widget widget--calendar" data-href="calendar.html">
+        <div class="widget-pill">
+          <span class="widget-icon material-symbols-rounded">calendar_month</span>
+          <span class="widget-label">Calendar</span>
+        </div>
+        <div class="widget-main">
+          <h4>Today’s schedule</h4>
+          <p>See what’s coming up.</p>
+        </div>
+        <div class="widget-meta">
+          <span class="widget-count">3 events</span>
+          <span class="widget-link">View</span>
+        </div>
+      </button>
+
+      <button class="widget widget--analytics" data-href="analytics.html">
+        <div class="widget-pill">
+          <span class="widget-icon material-symbols-rounded">bar_chart</span>
+          <span class="widget-label">Analytics</span>
+        </div>
+        <div class="widget-main">
+          <h4>Progress</h4>
+          <p>Track how you’re doing.</p>
+        </div>
+        <div class="widget-meta">
+          <span class="widget-count">Weekly</span>
+          <span class="widget-link">Details</span>
+        </div>
+      </button>
+
+      <button class="widget widget--focus" data-href="focus.html">
+        <div class="widget-pill">
+          <span class="widget-icon material-symbols-rounded">timer</span>
+          <span class="widget-label">Focus</span>
+        </div>
+        <div class="widget-main">
+          <h4>Focus session</h4>
+          <p>Start a deep work timer.</p>
+        </div>
+        <div class="widget-meta">
+          <span class="widget-count">25 min</span>
+          <span class="widget-link">Start</span>
+        </div>
+      </button>
+
+      <button class="widget widget--group" data-href="group.html">
+        <div class="widget-pill">
+          <span class="widget-icon material-symbols-rounded">group</span>
+          <span class="widget-label">Group</span>
+        </div>
+        <div class="widget-main">
+          <h4>Collaboration</h4>
+          <p>Shared tasks and events.</p>
+        </div>
+        <div class="widget-meta">
+          <span class="widget-count">4 members</span>
+          <span class="widget-link">Open</span>
+        </div>
+      </button>
+    </section>
+
+  </main>
+
+  <script defer src="../JS/script.js"></script>
+  <script defer src="../JS/theme-toggle.js"></script>
+
+</body>
+
+</html>
