@@ -1,0 +1,299 @@
+/* 1. ROOT VARIABLES */
+:root {
+  --bg-base: #f5f7fb;
+  --bg-spot: #dceafe;
+
+  --surface: #ffffff;
+  --surface-alt: #eef2ff;
+
+  --border-subtle: #e1e7f5;
+
+  --text-main: #152237;
+  --text-muted: #6b7280;
+
+  /* Accent Palette */
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #e1ecff;
+
+  --accent-teal: #0ea5e9;
+  --accent-teal-soft: #e0f5ff;
+
+  --accent-green: #22c55e;
+  --accent-green-soft: #e4ffe9;
+
+  --accent-orange: #fb923c;
+  --accent-orange-soft: #fff2e5;
+
+  --accent-pink: #ec4899;
+  --accent-pink-soft: #ffe4f3;
+
+  --accent-purple: #8b5cf6;
+  --accent-purple-soft: #f1e9ff;
+
+  /* Default Accent */
+  --accent: var(--accent-blue);
+  --accent-soft: var(--accent-blue-soft);
+
+  --scrollbar: #d0d7ee;
+  --shadow-soft: 0 10px 40px rgba(15, 23, 42, 0.16);
+}
+
+/* 2. GLOBAL RESETS */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* 3. GLOBAL TYPOGRAPHY + BACKGROUND */
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+               "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 16px;
+  color: var(--text-main);
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(220, 234, 254, 0.95) 0%,
+      rgba(220, 234, 254, 0.6) 24%,
+      rgba(232, 239, 254, 0.3) 46%,
+      var(--bg-base) 70%,
+      #e9edf7 100%
+    );
+  background-color: var(--bg-base);
+  background-attachment: fixed;
+
+  animation: gradientWave 18s ease-in-out infinite;
+}
+
+@keyframes gradientWave {
+  0% {
+    background-position: 50% 30%;
+    background-size: 100%;
+  }
+  50% {
+    background-position: 52% 35%;
+    background-size: 115%;
+  }
+  100% {
+    background-position: 50% 30%;
+    background-size: 100%;
+  }
+}
+
+/* 4. NAVBAR (Bootstrap overrides) */
+.navbar {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
+
+.navbar-brand {
+  color: var(--text-main) !important;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.4px;
+  transition: color 0.18s ease, transform 0.12s ease;
+}
+
+.navbar-brand:hover {
+  color: var(--accent) !important;
+  transform: translateY(-1px);
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  margin-left: 1.2rem;
+  font-weight: 500;
+  font-size: 0.96rem;
+  transition: color 0.18s ease, background-color 0.18s ease,
+              border-radius 0.18s ease;
+  padding-inline: 0.6rem;
+  padding-block: 0.3rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent) !important;
+  background-color: var(--accent-soft);
+  border-radius: 999px;
+}
+
+/* 5. HERO SECTION */
+.hero-section {
+  padding: 72px 0 56px;
+  text-align: center;
+  color: var(--text-main);
+
+  background:
+    radial-gradient(circle at top, var(--accent-soft) 0%, transparent 55%),
+    transparent;
+}
+
+.hero-section h1 {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.75rem;
+}
+
+.hero-section p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 640px;
+  margin: 0 auto 1.8rem;
+}
+
+/* 6. BUTTONS (for homepage CTAs) */
+.btn-primary {
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  font-weight: 600;
+  border-radius: 999px;
+  padding-inline: 1.6rem;
+  padding-block: 0.65rem;
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+              transform 0.1s ease, box-shadow 0.18s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-purple);
+  border-color: var(--accent-purple);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 36px rgba(37, 99, 235, 0.35);
+}
+
+.btn-outline-secondary {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  border-radius: 999px;
+  font-weight: 600;
+  padding-inline: 1.5rem;
+  padding-block: 0.65rem;
+  background-color: #ffffff;
+  transition: color 0.18s ease, border-color 0.18s ease,
+              background-color 0.18s ease, transform 0.1s ease;
+}
+
+.btn-outline-secondary:hover {
+  color: var(--text-main);
+  border-color: var(--accent-purple);
+  background-color: var(--accent-purple-soft);
+  transform: translateY(-1px);
+}
+
+/* Success-style button used on cards */
+.btn-success {
+  background-color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  font-weight: 600;
+  border-radius: 999px;
+  padding-inline: 1.4rem;
+  padding-block: 0.6rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+              transform 0.1s ease, box-shadow 0.18s ease;
+}
+
+.btn-success:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 32px rgba(34, 197, 94, 0.35);
+}
+
+/* 7. CARDS ("Pages Overview" section) */
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.18s ease,
+              border-color 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px rgba(15, 23, 42, 0.16);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+.card-title {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.card-text {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+/* 8. INFO BANNER (if used) */
+.alert-info {
+  background-color: var(--accent-blue-soft);
+  color: var(--text-main);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  padding: 1rem 1.25rem;
+}
+
+.alert-info strong {
+  color: var(--accent);
+}
+
+.alert-info ul {
+  list-style: disc inside;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  color: var(--text-main);
+}
+
+/* 9. FOOTER */
+footer {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 1rem;
+}
+
+/* 10. RESPONSIVE TWEAKS */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 52px 0 40px;
+  }
+
+  .hero-section h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-section p {
+    font-size: 0.98rem;
+  }
+
+  .card {
+    margin-bottom: 1.5rem;
+  }
+
+  .navbar-nav .nav-link {
+    margin-left: 0;
+  }
+}
+
+/* 11. SCROLLBAR (for consistency) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 6px;
+}
+
